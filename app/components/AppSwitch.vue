@@ -1,15 +1,15 @@
-<script setup lang="ts" generic="T">
+<script setup lang="ts">
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
 
 defineOptions({ inheritAttrs: false })
 
-const model = defineModel<T>({ required: true })
+const model = defineModel<unknown>({ required: true })
 
 const emit = defineEmits<{
-  change: [value: T]
+  change: [value: boolean]
 }>()
 
-function updateModel(value: T) {
+function updateModel(value: boolean) {
   model.value = value
   emit('change', value)
 }
@@ -17,7 +17,7 @@ function updateModel(value: T) {
 
 <template>
   <SwitchRoot
-    :model-value="model"
+    :model-value="model === true"
     class="app-switch"
     v-bind="$attrs"
     @update:model-value="updateModel"
