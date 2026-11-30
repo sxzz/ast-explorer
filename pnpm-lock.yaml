@@ -437,8 +437,8 @@ catalogs:
       specifier: ^15.0.1
       version: 15.0.1
     sql-parser-cst:
-      specifier: ^0.45.2
-      version: 0.45.2
+      specifier: ^0.46.0
+      version: 0.46.1
     svelte:
       specifier: ^5.59.2
       version: 5.59.2
@@ -698,7 +698,7 @@ importers:
         version: 4.6.0
       sql-parser-cst:
         specifier: catalog:parser
-        version: 0.45.2
+        version: 0.46.1
       svelte:
         specifier: catalog:parser
         version: 5.59.2(@typescript-eslint/types@8.74.0)
@@ -5877,8 +5877,8 @@ packages:
   spdx-license-ids@3.0.24:
     resolution: {integrity: sha512-cLS9TtWkIQFyLkJ3/5aFQAOHOSKTlOs/7WDut/XPSdjom1fJhUdkepeJAKXa9Y05+FabHd0sti+Et559vDtkpQ==}
 
-  sql-parser-cst@0.45.2:
-    resolution: {integrity: sha512-PpnCMRveTq3G2VISyknsSN3RuVlrJxwu5eAj7KbeXx3HzxTDQKknBAMZAn6K3qqpKew+Br29PhsY+MB0MAG06w==}
+  sql-parser-cst@0.46.1:
+    resolution: {integrity: sha512-yWh7ucPigqpg8g+0ZIUx2hO0TSBtX/6h+7L18zCSC+/lX1/VOZFuBat0SnNn4gt5QnWIpbsbjjoa0lJFI0g3yg==}
 
   srvx@1.0.8:
     resolution: {integrity: sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw==}
@@ -12538,7 +12538,7 @@ snapshots:
 
   spdx-license-ids@3.0.24: {}
 
-  sql-parser-cst@0.45.2: {}
+  sql-parser-cst@0.46.1: {}
 
   srvx@1.0.8: {}
 
