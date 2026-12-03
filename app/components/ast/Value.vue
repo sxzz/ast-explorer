@@ -3,7 +3,6 @@ import { useClipboard, useTemplateRefsList } from '@vueuse/core'
 import { computed, watchEffect } from 'vue'
 import AstBrackets from '~/components/ast/Brackets.vue'
 import { isRegExp } from '~/composables/location'
-import { useHighlightColor } from '~/composables/shiki'
 import { shouldHideKey } from '~/state/output'
 import { astModule, astParser } from '~/state/parser/module'
 import type { AstProperty } from '#components'
@@ -41,18 +40,30 @@ const isLiteral = computed(
     isRegExp(rawValue.value),
 )
 
-const value = computed<string | undefined>(() => {
+// Color by the runtime type instead of tokenizing each value with Shiki:
+// it's much cheaper, and colors are available before Shiki loads.
+const literal = computed<{ text: string; color: string } | undefined>(() => {
   if (!isLiteral.value) return
 
   const data = rawValue.value
-  if (typeof data === 'bigint') return `${String(data)}n`
-  if (data == null || typeof data === 'symbol' || isRegExp(data))
-    return String(data)
-  if (typeof data === 'function')
-    return `function ${(data as Function).name}(...)`
-  return JSON.stringify(data)
+  switch (typeof data) {
+    case 'string':
+      return { text: JSON.stringify(data), color: 'string' }
+    case 'number':
+      return { text: String(data), color: 'number' }
+    case 'bigint':
+      return { text: `${String(data)}n`, color: 'number' }
+    case 'boolean':
+      return { text: String(data), color: 'boolean' }
+    case 'symbol':
+      return { text: String(data), color: 'function' }
+    case 'function':
+      return { text: data.name, color: 'function' }
+  }
+  if (isRegExp(data)) return { text: String(data), color: 'regexp' }
+  return { text: String(data), color: 'nullish' }
 })
-const valueColor = useHighlightColor(value)
+const isFunction = computed(() => typeof rawValue.value === 'function')
 
 const valueHint = computed(() => {
   const valueHint = astParser.value?.valueHint
@@ -95,7 +106,18 @@ watchEffect(() => {
     </AstBrackets>
   </template>
   <span v-else>
-    <span :style="{ color: valueColor }" whitespace-pre v-text="value" />
+    <span v-if="isFunction" whitespace-pre
+      ><span italic text="$c-ast-keyword">ƒ</span>&nbsp;<span
+        text="$c-ast-function"
+        v-text="literal!.text"
+      /><span op70>()</span></span
+    >
+    <span
+      v-else
+      :style="{ color: `var(--c-ast-${literal!.color})` }"
+      whitespace-pre
+      v-text="literal!.text"
+    />
     <span
       v-if="valueHint"
       title="Copy"

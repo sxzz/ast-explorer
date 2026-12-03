@@ -2,8 +2,11 @@
 import AppTooltip from '~/components/AppTooltip.vue'
 import AstProperty from '~/components/ast/Property.vue'
 import OutputTreeStyles from '~/components/output/TreeStyles.vue'
+import { useAstTokenColors } from '~/composables/shiki'
 import { astTreeStyles, showAstTreeStyles } from '~/state/editor'
 import { ast } from '~/state/parser/module'
+
+const astTokenColors = useAstTokenColors()
 
 function showDialog() {
   showAstTreeStyles.value = true
@@ -20,7 +23,7 @@ function showDialog() {
       text-sm
       leading-relaxed
       font-mono
-      :style="astTreeStyles"
+      :style="[astTokenColors, astTreeStyles]"
     >
       <AstProperty :value="ast" open root />
     </div>

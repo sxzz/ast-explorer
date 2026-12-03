@@ -3,10 +3,11 @@ import { computed, ref, watch } from 'vue'
 import AstSummaryValue from '~/components/ast/SummaryValue.vue'
 import AstValue from '~/components/ast/Value.vue'
 import { getRange, type Range } from '~/composables/location'
-import { useHighlightColor } from '~/composables/shiki'
 import { editorCursor, outputHoverRange } from '~/state/editor'
 import { autoFocus, shouldHideKey } from '~/state/output'
 import { astModule, astParser } from '~/state/parser/module'
+
+const INDEX_RE = /^\d+$/
 
 const props = defineProps<{
   id?: string | number
@@ -24,7 +25,6 @@ const title = computed(() => {
   const title = props.value?.[nodeTitle]
   return typeof title === 'string' ? title : undefined
 })
-const titleColor = useHighlightColor(() => `${title.value}()`)
 
 const openable = computed(
   () =>
@@ -73,7 +73,12 @@ function toggleOpen() {
 }
 
 const key = computed(() => (props.id == null ? undefined : String(props.id)))
-const keyColor = useHighlightColor(key)
+// Array indices look like numbers; everything else is a property name
+const keyColor = computed(() =>
+  typeof props.id === 'number' || INDEX_RE.test(key.value!)
+    ? 'var(--c-ast-number)'
+    : 'var(--c-ast-key)',
+)
 const keyClass = computed(
   () => openable.value && 'cursor-pointer hover:underline whitespace-pre',
 )
@@ -149,7 +154,7 @@ defineExpose({ isFocusing })
     <span v-if="title">
       <span
         :class="keyClass"
-        :style="{ color: titleColor }"
+        text="$c-ast-type"
         @click="toggleOpen"
         v-text="title"
       />&nbsp;</span
