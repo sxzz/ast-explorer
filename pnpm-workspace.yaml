@@ -80,7 +80,7 @@ catalogs:
     comark: ^0.10.0
     espree: ^11.2.0
     esprima-next: ^6.0.3
-    flow-parser: ^0.344.0
+    flow-parser: ^0.346.0
     graphql: ^17.1.0
     htmlparser2: ^12.0.0
     java-parser: ^3.0.1

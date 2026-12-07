@@ -371,8 +371,8 @@ catalogs:
       specifier: ^6.0.3
       version: 6.0.3
     flow-parser:
-      specifier: ^0.344.0
-      version: 0.344.0
+      specifier: ^0.346.0
+      version: 0.346.0
     graphql:
       specifier: ^17.1.0
       version: 17.1.0
@@ -599,7 +599,7 @@ importers:
         version: 0.8.3
       flow-parser:
         specifier: catalog:parser
-        version: 0.344.0
+        version: 0.346.0
       graphql:
         specifier: catalog:parser
         version: 17.1.0
@@ -4352,12 +4352,12 @@ packages:
   flatted@3.6.0:
     resolution: {integrity: sha512-1Szo+c/GCm/cKBovrfT0Wpqw7fiqZg/xzlZtLtvWlYyvT4zUGZTS8Qo3sXPQ0nWqMg3N4nEFL2Ukzrjnsopwbg==}
 
-  flow-estree@0.344.0:
-    resolution: {integrity: sha512-s2yJZDpY16fuiBK1hSeEYgEJyrJRqQ3TluDULrxV3GLCTVVeUbvlYUaDaiJee0oiyKfxGIbO5uYfe6cCsOifpw==}
+  flow-estree@0.346.0:
+    resolution: {integrity: sha512-N8JA91oKiEYz73t+kHtDHMYvHjHJXQDrl6PEItAmc1ejujzEGiWSV8KE4QDFt/HVp6aehCdngR7Ctmx5OhKp6g==}
     engines: {node: '>=18'}
 
-  flow-parser@0.344.0:
-    resolution: {integrity: sha512-L8LLRXMWd2LtoYDh5755/Hpx7Ipg5PrTP7TQnfn4G8mEYjYeA409X3cdoTMy3reQ3fUeRrp8m8oe9hMKOSLKXQ==}
+  flow-parser@0.346.0:
+    resolution: {integrity: sha512-rKC1hda4ovqMg0Fcw8eEd3W69eZVnZdOMeJooJekxgiC8Bf7S99nkESzaLXjLk8sjDnIRWTdVqZ0dGVnlC9+UA==}
     engines: {node: '>=0.4.0'}
 
   flru@1.0.2:
@@ -10374,11 +10374,11 @@ snapshots:
 
   flatted@3.6.0: {}
 
-  flow-estree@0.344.0: {}
+  flow-estree@0.346.0: {}
 
-  flow-parser@0.344.0:
+  flow-parser@0.346.0:
     dependencies:
-      flow-estree: 0.344.0
+      flow-estree: 0.346.0
 
   flru@1.0.2: {}
 
