@@ -14,6 +14,7 @@ import { json } from './json'
 import { markdown } from './markdown'
 import { php } from './php'
 import { protobuf } from './protobuf'
+import { ruby } from './ruby'
 import { rust } from './rust'
 import { shell } from './shell'
 import { solidity } from './solidity'
@@ -47,6 +48,7 @@ export type MonacoLanguage =
   | 'graphql'
   | 'java'
   | 'python'
+  | 'ruby'
   | 'protobuf'
   | 'csharp'
   | 'bash'
@@ -138,6 +140,7 @@ export const LANGUAGES = {
   php,
   java,
   python,
+  ruby,
   shell,
   csharp,
   solidity,
