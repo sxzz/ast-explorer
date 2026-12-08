@@ -26,6 +26,7 @@ export const grammars: Partial<Record<MonacoLanguage, LanguageInput>> = {
   php: () => import('shiki/langs/php.mjs'),
   protobuf: () => import('shiki/langs/protobuf.mjs'),
   python: () => import('shiki/langs/python.mjs'),
+  ruby: () => import('shiki/langs/ruby.mjs'),
   rust: () => import('shiki/langs/rust.mjs'),
   scss: () => import('shiki/langs/scss.mjs'),
   solidity: () => import('shiki/langs/solidity.mjs'),
