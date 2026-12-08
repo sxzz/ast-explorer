@@ -186,6 +186,13 @@ Feel free to add more languages and parsers via PR!
 </details>
 
 <details>
+<summary><b>Ruby</b> (1)</summary>
+
+- [Prism](https://github.com/ruby/prism)
+
+</details>
+
+<details>
 <summary><b>Shell</b> (2)</summary>
 
 - [unbash](https://github.com/webpro-nl/unbash)
