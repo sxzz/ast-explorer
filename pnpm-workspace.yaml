@@ -66,6 +66,7 @@ catalogs:
     '@html-eslint/parser': ^0.70.0
     '@humanwhocodes/momoa': ^3.3.13
     '@joekav/go-fast': ^0.0.5
+    '@ruby/prism': ^2.2.0
     '@solidity-parser/parser': ^0.20.2
     '@swc-next/core-browser': ^0.10.0
     '@swc/wasm-web': ^1.16.22
