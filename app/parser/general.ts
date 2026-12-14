@@ -14,8 +14,6 @@ const jsonAst: Parser = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '',
-  init: () => {},
   parse(code) {
     return json5.parse(code || '{}')
   },
@@ -39,9 +37,6 @@ const jsCode: Parser = {
     defaultValueType: 'javascript',
     editorLanguage: 'javascript',
   },
-  pkgName: '',
-  versionOverridable: false,
-  init: () => {},
   parse: (code, options) => options,
   getNodeLocation,
 }

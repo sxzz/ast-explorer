@@ -20,7 +20,9 @@ const yamlParser: Parser<
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'yaml',
+  package: {
+    name: 'yaml',
+  },
   parse(code, options) {
     return this.parseAllDocuments(code, { ...options })
   },
@@ -43,7 +45,9 @@ const yamlEslintParser: Parser<typeof YamlEslintParser, any> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'yaml-eslint-parser',
+  package: {
+    name: 'yaml-eslint-parser',
+  },
   parse(code, options) {
     return this.parseYAML(code, options)
   },
@@ -67,7 +71,9 @@ const yamlUnistParser: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: 'yaml-unist-parser',
+  package: {
+    name: 'yaml-unist-parser',
+  },
   parse(code, options) {
     return this.parse(code, options)
   },
@@ -86,7 +92,9 @@ const actionsWorkflow: Parser<typeof ActionsWorkflowParser> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '@actions/workflow-parser',
+  package: {
+    name: '@actions/workflow-parser',
+  },
   codeTemplate: githubWorkflowTemplate,
   parse(code) {
     return this.parseWorkflow(

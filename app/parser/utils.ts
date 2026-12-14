@@ -9,12 +9,6 @@ export async function fetchVersion(pkg: string) {
   return raw.version as string
 }
 
-export async function getModuleVersion(
-  this: { version: string } | Promise<{ version: string }>,
-): Promise<string> {
-  return (await this).version
-}
-
 export function getJsdelivrUrl(pkg: string, path: string = '/+esm'): string {
   return `${JSDELIVR_PREFIX}${pkg}${path || ''}`
 }
@@ -111,6 +105,22 @@ function appendImportMap(document: Document, importMap: ImportMap) {
   script.type = 'importmap'
   script.textContent = JSON.stringify(importMap)
   document.head.append(script)
+}
+
+export async function compileWasm(url: string): Promise<WebAssembly.Module> {
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(
+      `Failed to load WASM: ${response.status} ${response.statusText}`,
+    )
+  }
+  // custom URLs (e.g. raw.githubusercontent.com) may not be served as
+  // `application/wasm`, which `compileStreaming` requires
+  return WebAssembly.compileStreaming(
+    new Response(response.body, {
+      headers: { 'Content-Type': 'application/wasm' },
+    }),
+  )
 }
 
 export function del<T extends Array<any>>(arr: T, values: T[number][]): T {

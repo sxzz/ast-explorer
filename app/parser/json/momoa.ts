@@ -1,5 +1,4 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl } from '~/parser/utils'
 import type { Parser } from '../index'
 import type * as Momoa from '@humanwhocodes/momoa'
 
@@ -21,8 +20,10 @@ export const momoa: Parser<typeof Momoa, Momoa.ParseOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: '@humanwhocodes/momoa',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/dist/momoa.min.js`),
+  package: {
+    name: '@humanwhocodes/momoa',
+    entry: '/dist/momoa.min.js',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },

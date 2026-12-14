@@ -1,5 +1,4 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl } from '~/parser/utils'
 import { htmlTemplate } from './template'
 import type { LanguageOption, Parser } from './index'
 import type * as HtmlEslintParser from '@html-eslint/parser'
@@ -24,7 +23,9 @@ const htmlparser2: Parser<typeof Htmlparser2, Htmlparser2.Options> = {
     editorLanguage: 'javascript',
     defaultValueType: 'javascript',
   },
-  pkgName: 'htmlparser2',
+  package: {
+    name: 'htmlparser2',
+  },
   parse(code, options) {
     return this.parseDocument(code, options)
   },
@@ -47,7 +48,9 @@ const rehypeAst: Parser<typeof Rehype, RehypeParseOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'rehype',
+  package: {
+    name: 'rehype',
+  },
   parse(code, options) {
     return this.rehype().data('settings', options).parse(code)
   },
@@ -70,7 +73,9 @@ const parse5Parser: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: 'parse5',
+  package: {
+    name: 'parse5',
+  },
   parse(code, options) {
     return this.parse(code, options)
   },
@@ -93,7 +98,9 @@ const htmlEslintParser: Parser<
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '@html-eslint/parser',
+  package: {
+    name: '@html-eslint/parser',
+  },
   parse(code, options) {
     return this.parseForESLint(code, { ...options }).ast
   },
@@ -111,8 +118,10 @@ const ultrahtmlParser: Parser<typeof Ultrahtml> = {
     defaultValue: '{}',
     editorLanguage: 'javascript',
   },
-  pkgName: 'ultrahtml',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/dist/index.js`),
+  package: {
+    name: 'ultrahtml',
+    entry: '/dist/index.js',
+  },
   parse(code) {
     return this.parse(code)
   },
@@ -156,7 +165,9 @@ const angularHtmlParser: Parser<
     defaultValue: {},
     editorLanguage: 'javascript',
   },
-  pkgName: 'angular-html-parser',
+  package: {
+    name: 'angular-html-parser',
+  },
   parse(code) {
     return this.parse(code, angularHtmlParserOptionsForHtml)
   },

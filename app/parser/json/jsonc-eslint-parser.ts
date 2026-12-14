@@ -18,15 +18,17 @@ export const jsoncEslintParser: Parser<typeof JsoncEslintParser, any> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'jsonc-eslint-parser',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, '/lib/index.mjs'),
-  importMap: {
-    imports: {
-      'eslint-visitor-keys': getJsdelivrUrl('eslint-visitor-keys'),
-      'eslint-visitor-keys/': getJsdelivrUrl('eslint-visitor-keys', '/'),
-      verkit: getJsdelivrUrl('verkit'),
-      acorn: getJsdelivrUrl('acorn'),
-      'acorn/': getJsdelivrUrl('acorn', '/'),
+  package: {
+    name: 'jsonc-eslint-parser',
+    entry: '/lib/index.mjs',
+    importMap: {
+      imports: {
+        'eslint-visitor-keys': getJsdelivrUrl('eslint-visitor-keys'),
+        'eslint-visitor-keys/': getJsdelivrUrl('eslint-visitor-keys', '/'),
+        verkit: getJsdelivrUrl('verkit'),
+        acorn: getJsdelivrUrl('acorn'),
+        'acorn/': getJsdelivrUrl('acorn', '/'),
+      },
     },
   },
   parse(code, options) {

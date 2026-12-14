@@ -1,5 +1,4 @@
 import { getNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl, getModuleVersion } from '~/parser/utils'
 import type { Parser } from '..'
 import type * as Meriyah from 'meriyah'
 
@@ -28,9 +27,10 @@ export const meriyah: Parser<typeof Meriyah, Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'meriyah',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/dist/meriyah.min.mjs`),
-  version: getModuleVersion,
+  package: {
+    name: 'meriyah',
+    entry: '/dist/meriyah.min.mjs',
+  },
   parse(code, options) {
     const comments = options.comment ? [] : undefined
     const tokens = options.token ? [] : undefined

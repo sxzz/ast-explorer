@@ -18,7 +18,9 @@ const unbash: Parser<typeof Unbash> = {
     editorLanguage: 'json',
     defaultValueType: 'json5',
   },
-  pkgName: 'unbash',
+  package: {
+    name: 'unbash',
+  },
   parse(code) {
     return this.parse(code)
   },

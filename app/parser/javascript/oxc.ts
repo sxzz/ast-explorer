@@ -1,5 +1,4 @@
 import { getNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl } from '~/parser/utils'
 import { detectMonacoLanguage } from '../utils.ts'
 import type { Parser } from '..'
 import type * as Oxc from 'oxc-parser'
@@ -23,8 +22,10 @@ export const oxc: Parser<typeof Oxc, Partial<ParserOptions>> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: '@oxc-parser/binding-wasm32-wasip1',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, '/browser-bundle.js'),
+  package: {
+    name: '@oxc-parser/binding-wasm32-wasip1',
+    entry: '/browser-bundle.js',
+  },
   parse(code, options) {
     const { program, comments, errors } = this.parseSync(
       options.filename ?? 'test.js',

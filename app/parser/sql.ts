@@ -22,7 +22,9 @@ const sqlParserCst: Parser<typeof SqlParser, SqlParser.ParserOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'sql-parser-cst',
+  package: {
+    name: 'sql-parser-cst',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },

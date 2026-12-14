@@ -20,8 +20,10 @@ export const postcss: Parser<PostcssSyntax, Postcss.ProcessOptions> = {
     editorLanguage: 'json',
     defaultValueType: 'json5',
   },
-  pkgName: 'postcss',
-  getModuleUrl: (pkgId) => `https://esm.sh/${pkgId}`,
+  package: {
+    name: 'postcss',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },
@@ -36,7 +38,10 @@ export const postcssScss: Parser<PostcssSyntax, Postcss.ProcessOptions> = {
   icon: 'i-vscode-icons:file-type-scss',
   link: 'https://github.com/postcss/postcss-scss',
   editorLanguage: 'scss',
-  pkgName: 'postcss-scss',
+  package: {
+    name: 'postcss-scss',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
   codeTemplate: scssTemplate,
 }
 
@@ -47,6 +52,9 @@ export const postcssLess: Parser<PostcssSyntax, Postcss.ProcessOptions> = {
   icon: 'i-vscode-icons:file-type-less',
   link: 'https://github.com/prettier/postcss-less',
   editorLanguage: 'less',
-  pkgName: 'postcss-less',
+  package: {
+    name: 'postcss-less',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
   codeTemplate: lessTemplate,
 }

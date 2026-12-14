@@ -28,10 +28,12 @@ export const emberEstreeGJS: Parser<typeof EmberESTree, ParseOptions> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'ember-estree',
-  getModuleUrl: (pkgId) =>
-    `https://esm.sh/${pkgId}?target=esnext&exports=parse&external=oxc-parser`,
-  importMap,
+  package: {
+    name: 'ember-estree',
+    entry: (pkgId) =>
+      `https://esm.sh/${pkgId}?target=esnext&exports=parse&external=oxc-parser`,
+    importMap,
+  },
   parse(code, options) {
     const result = this.parse(code, {
       ...options,
@@ -55,10 +57,12 @@ export const emberEstreeGTS: Parser<typeof EmberESTree, ParseOptions> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'ember-estree',
-  getModuleUrl: (pkgId) =>
-    `https://esm.sh/${pkgId}?target=esnext&exports=parse&external=oxc-parser`,
-  importMap,
+  package: {
+    name: 'ember-estree',
+    entry: (pkgId) =>
+      `https://esm.sh/${pkgId}?target=esnext&exports=parse&external=oxc-parser`,
+    importMap,
+  },
   parse(code, options) {
     const result = this.parse(code, {
       ...options,

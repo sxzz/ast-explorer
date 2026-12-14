@@ -1,5 +1,5 @@
 import { useLocalStorage } from '@vueuse/core'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { shikiTheme } from '~/composables/shiki'
 import { STORAGE_PREFIX } from '~/state/constants'
 import type * as monaco from 'monaco-editor'
@@ -30,10 +30,8 @@ export const astTreeStyles = useLocalStorage<Record<string, any>>(
   {},
 )
 
-export function getSharedMonacoOptions(): EditorSettings {
-  return {
-    automaticLayout: true,
-    theme: shikiTheme.value,
-    ...editorSettings.value,
-  }
-}
+export const sharedMonacoOptions = computed<EditorSettings>(() => ({
+  automaticLayout: true,
+  theme: shikiTheme.value,
+  ...editorSettings.value,
+}))

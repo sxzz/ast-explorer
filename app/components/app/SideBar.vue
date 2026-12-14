@@ -5,13 +5,13 @@ import Loading from '~/components/Loading.vue'
 import ParserOptions from '~/components/parser/Options.vue'
 import {
   currentParser,
+  overrideVersion,
   currentParserGui as ParserGui,
 } from '~/state/parser/parser'
-import { parserPkgId } from '~/state/parser/version'
 
 const error = ref<Error>()
 
-watch([currentParser, parserPkgId], () => (error.value = undefined))
+watch([currentParser, overrideVersion], () => (error.value = undefined))
 
 onErrorCaptured((err) => {
   console.error(err)
@@ -39,7 +39,7 @@ onErrorCaptured((err) => {
     <Suspense v-else :timeout="0">
       <ParserGui
         v-if="ParserGui"
-        :key="parserPkgId"
+        :key="overrideVersion"
         w-full
         class="sidebar-gui"
       />

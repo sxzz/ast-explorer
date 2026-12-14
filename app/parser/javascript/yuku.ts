@@ -33,7 +33,9 @@ export const yuku: Parser<typeof Yuku, Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'yuku',
+  package: {
+    name: 'yuku',
+  },
   parse(code, options) {
     const file = this.parse(code, options)
 

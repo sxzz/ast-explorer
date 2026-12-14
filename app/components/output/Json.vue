@@ -3,7 +3,7 @@ import { computed, onMounted, shallowRef, toRaw, watch } from 'vue'
 import Loading from '~/components/Loading.vue'
 import { getLocationMapping, isRegExp } from '~/composables/location'
 import { loadedMonaco, useMonacoLanguage } from '~/composables/monaco'
-import { editorCursor, getSharedMonacoOptions } from '~/state/editor'
+import { editorCursor, sharedMonacoOptions } from '~/state/editor'
 import { autoFocus, shouldHideKey } from '~/state/output'
 import { ast, astParser, error } from '~/state/parser/module'
 import type { MonacoEditor } from '#build/components'
@@ -12,7 +12,7 @@ import type * as Monaco from 'monaco-editor'
 const container = shallowRef<InstanceType<typeof MonacoEditor>>()
 const editorLanguage = useMonacoLanguage('json')
 const options = computed(() => ({
-  ...getSharedMonacoOptions(),
+  ...sharedMonacoOptions.value,
   readOnly: true,
 }))
 

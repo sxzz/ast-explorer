@@ -117,7 +117,7 @@ watch(outputView, (view) => {
         <span>Hide location data</span>
       </label>
     </div>
-    <div flex="~ 1" min-h-0 min-w-0>
+    <div data-testid="output" :aria-busy="!!loading" flex="~ 1" min-h-0 min-w-0>
       <Loading v-if="loading">
         {{ loading === 'module' ? 'Loading parser' : 'Parsing' }}
       </Loading>

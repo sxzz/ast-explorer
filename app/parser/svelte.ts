@@ -16,8 +16,10 @@ const svelteCompiler: Parser<typeof Svelte, Svelte.CompileOptions> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'svelte',
-  getModuleUrl: (pkg) => `https://esm.sh/${pkg}/src/compiler/index.js`,
+  package: {
+    name: 'svelte',
+    entry: (pkg) => `https://esm.sh/${pkg}/src/compiler/index.js`,
+  },
   parse(code, options) {
     return this.compile(code, options)?.ast
   },

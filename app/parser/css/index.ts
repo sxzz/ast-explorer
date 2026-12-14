@@ -1,5 +1,5 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl, getModuleVersion } from '~/parser/utils'
+import { loadWasmBindgen } from '~/parser/package'
 import { cssTemplate } from '../template'
 import { cssom } from './cssom'
 import { postcss, postcssLess, postcssScss } from './postcss'
@@ -23,9 +23,10 @@ const cssTree: Parser<typeof CssTree, CssTree.ParseOptions> = {
     editorLanguage: 'json',
     defaultValueType: 'json5',
   },
-  pkgName: 'css-tree',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/dist/csstree.esm.js`),
-  version: getModuleVersion,
+  package: {
+    name: 'css-tree',
+    entry: '/dist/csstree.esm.js',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },
@@ -49,11 +50,12 @@ const lightningcss: Parser<
     editorLanguage: 'javascript',
     defaultValueType: 'json5',
   },
-  pkgName: 'lightningcss-wasm',
-  getModuleUrl: (pkgId) => `https://esm.sh/${pkgId}`,
-  async parse(code, options) {
-    await this.default()
-
+  package: {
+    name: 'lightningcss-wasm',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
+  load: loadWasmBindgen,
+  parse(code, options) {
     const encoder = new TextEncoder()
     let result!: Lightningcss.StyleSheet
     this.transform({

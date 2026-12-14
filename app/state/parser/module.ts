@@ -1,9 +1,9 @@
 import { computed, ref, shallowRef, watch } from 'vue'
-import { importModule } from '~/parser/utils'
+import { getPackageSourceKey, loadParserModule } from '~/parser/package'
 import { code } from '~/state/editor'
 import { parserOptions, parserOptionsError, rawOptions } from './options'
 import { currentParser } from './parser'
-import { initParserVersionState, parserModuleUrl, parserPkgId } from './version'
+import { initParserVersionState, parserSource } from './version'
 import type { Parser } from '~/parser'
 
 export const loading = ref<'module' | 'parse' | false>(false)
@@ -17,19 +17,15 @@ export const parseCost = ref(0)
 
 const parserModuleCache = new Map<string, unknown>()
 async function initParser() {
-  const { id, importMap, init, interopDefault } = currentParser.value
-  const pkgId = parserPkgId.value
-  const moduleUrl = parserModuleUrl.value
+  const parser = currentParser.value
+  const source = await parserSource.value
   // e.g. tree-sitter-typescript and tree-sitter-tsx share a package
-  const cacheKey = `${id}@${pkgId}`
+  const cacheKey = source
+    ? `${parser.id}@${getPackageSourceKey(source)}`
+    : parser.id
   if (parserModuleCache.has(cacheKey)) return parserModuleCache.get(cacheKey)
 
-  let module = init
-    ? await init(moduleUrl, pkgId, importMap)
-    : await importModule(moduleUrl, { sandbox: !!importMap, importMap })
-  if (interopDefault && module && 'default' in module) {
-    module = (module as any).default
-  }
+  const module = await loadParserModule(parser, source)
   parserModuleCache.set(cacheKey, module)
   return module
 }
@@ -77,5 +73,5 @@ export function initParserModule() {
     { immediate: true },
   )
 
-  initParserVersionState(parserModulePromise)
+  initParserVersionState()
 }
