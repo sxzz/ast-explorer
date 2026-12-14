@@ -24,19 +24,20 @@ export function importModule<T = any>(
   url: string,
   {
     sandbox,
-    workerUrl,
+    patchWorker,
     importMap,
   }: {
     sandbox?: boolean
     importMap?: ImportMap
     /**
-     * Module script for every worker the module starts, in place of its own,
-     * which browsers block when it is on a CDN. Implies `sandbox`.
+     * Lets the module start workers from a CDN, which browsers block as
+     * cross-origin. Pass a function to also correct the URLs of the worker
+     * scripts. Implies `sandbox`.
      */
-    workerUrl?: string
+    patchWorker?: boolean | ((url: string) => string)
   } = {},
 ): Promise<T> {
-  if (sandbox || workerUrl) {
+  if (sandbox || patchWorker) {
     const iframe = document.createElement('iframe')
     iframe.style.display = 'none'
     iframe.src = 'about:blank'
@@ -48,7 +49,9 @@ export function importModule<T = any>(
     if (importMap) {
       appendImportMap(window.document, importMap)
     }
-    if (workerUrl) patchWorker(window, workerUrl)
+    if (patchWorker) {
+      proxyWorker(window, patchWorker === true ? undefined : patchWorker)
+    }
     // Keep the iframe: the module may still use its globals, timers and
     // `fetch` later, e.g. the Go runtime of wasm parsers.
     return window.eval(`import(${JSON.stringify(url)})`)
@@ -60,16 +63,21 @@ export function importModule<T = any>(
   return import(/* @vite-ignore */ url)
 }
 
-/** Starts workers from a same-origin blob that imports `workerUrl`. */
-function patchWorker(window: Window & typeof globalThis, workerUrl: string) {
-  const blobUrl = URL.createObjectURL(
-    new Blob([`import ${JSON.stringify(workerUrl)}`], {
-      type: 'text/javascript',
-    }),
-  )
+/** Starts workers from a same-origin blob that loads the actual script. */
+function proxyWorker(
+  window: Window & typeof globalThis,
+  resolveUrl: (url: string) => string = (url) => url,
+) {
   window.Worker = new Proxy(window.Worker, {
-    construct: (Worker, [, options]) =>
-      new Worker(blobUrl, { ...options, type: 'module' }),
+    construct(Worker, [input, options]: [string | URL, WorkerOptions?]) {
+      const url = resolveUrl(new URL(input, document.baseURI).href)
+      const link = JSON.stringify(url)
+      // A dynamic `import()` would lose messages sent before it resolves.
+      const script =
+        options?.type === 'module' ? `import ${link}` : `importScripts(${link})`
+      const blob = new Blob([script], { type: 'text/javascript' })
+      return new Worker(URL.createObjectURL(blob), options)
+    },
   })
 }
 

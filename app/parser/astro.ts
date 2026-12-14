@@ -62,7 +62,8 @@ const astroCompilerRs: Parser<typeof AstroRs> = {
     const getUrl = (file: string) =>
       `https://esm.sh/${binding}/${file}?target=esnext&deps=${deps}`
     return importModule(getUrl('astro.wasi-browser.js'), {
-      workerUrl: getUrl('wasi-worker-browser.mjs'),
+      // Its own URL only works with bundlers: `new URL('<package>/<file>')`.
+      patchWorker: () => getUrl('wasi-worker-browser.mjs'),
     })
   },
   parse(code) {
