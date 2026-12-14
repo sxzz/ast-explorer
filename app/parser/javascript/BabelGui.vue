@@ -105,7 +105,7 @@ const discardBinding = usePlugin('discardBinding', {
 
     <details>
       <summary cursor-pointer>allow syntaxes...</summary>
-      <div flex="~ col gap2 wrap" ml3 mt1 text-xs>
+      <div flex="~ col wrap gap2" ml3 mt1 text-xs>
         <label>
           <AppCheckbox v-model="allowImportExportEverywhere" />
           <span>allowImportExportEverywhere</span>
@@ -145,7 +145,7 @@ const discardBinding = usePlugin('discardBinding', {
 
     <details>
       <summary cursor-pointer>create expressions...</summary>
-      <div flex="~ col gap2 wrap" ml3 mt1 text-xs>
+      <div flex="~ col wrap gap2" ml3 mt1 text-xs>
         <label>
           <AppCheckbox v-model="createImportExpressions" />
           <span>createImportExpressions</span>

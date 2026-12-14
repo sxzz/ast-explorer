@@ -77,7 +77,7 @@ watch(outputView, (view) => {
 
 <template>
   <div flex="~ col" gap2>
-    <div flex="~ y-center wrap" class="output-form" gap3 px2 text-sm>
+    <div flex="~ wrap y-center" class="output-form" gap3 px2 text-sm>
       <div flex gap0.5 border border-base rounded-lg bg-sunk p0.5>
         <AppTooltip text="Tree view">
           <button

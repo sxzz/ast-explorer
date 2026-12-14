@@ -38,10 +38,10 @@ function editVersion() {
 </script>
 
 <template>
-  <header flex="~ y-center wrap" relative justify-between gap3 px4 py2.5>
+  <header flex="~ wrap y-center" relative justify-between gap3 px4 py2.5>
     <div
-      flex="~ gap5 wrap y-center"
-      max-sm="w-full flex-col flex-gap3 items-start"
+      flex="~ wrap y-center gap5"
+      max-sm="w-full flex-col items-start flex-gap3"
     >
       <div flex="~ y-center" gap2>
         <AppLogo />
@@ -57,7 +57,7 @@ function editVersion() {
 
       <div class="h-5 w-px bg-$c-border max-sm:hidden" />
 
-      <div flex="~ y-center wrap" gap3>
+      <div flex="~ wrap y-center" gap3>
         <NavbarLanguageSelect />
         <span text-mute op50>/</span>
         <ParserSelect />
@@ -70,7 +70,7 @@ function editVersion() {
       </div>
     </div>
 
-    <div flex="~ y-center wrap" gap3 max-sm="flex-col w-full items-start">
+    <div flex="~ wrap y-center" gap3 max-sm="w-full flex-col items-start">
       <div flex="~ y-center" gap3 text-sm>
         <span
           class="inline-flex items-center gap-1 rounded-full bg-$c-accent-tint px-2 py-0.5 text-[0.8125rem] text-accent font-mono"
