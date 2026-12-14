@@ -30,17 +30,18 @@ function changeParser(parser: string) {
     </template>
 
     <div flex flex-col>
+      <!-- `preventDefault` keeps the menu open after a selection. -->
       <DropdownMenuItem
         v-for="parser of currentLanguage.parsers"
         :key="parser.id"
         as-child
+        @select.prevent="changeParser(parser.id)"
       >
         <DropdownItem
           :icon="parser.icon"
           :text="parser.label"
           :checked="currentParserId === parser.id"
           font-mono
-          @click="changeParser(parser.id)"
         />
       </DropdownMenuItem>
     </div>

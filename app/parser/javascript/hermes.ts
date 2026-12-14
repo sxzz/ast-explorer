@@ -1,5 +1,4 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { importModule } from '~/parser/utils'
 import type { Parser } from '..'
 
 // https://npmx.dev/package/hermes-parser#user-content-api
@@ -33,9 +32,11 @@ export const hermes: Parser<any, Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'hermes-parser',
-  getModuleUrl: (pkgId) => `https://esm.sh/${pkgId}`,
-  init: (url) => importModule(url, { sandbox: true }),
+  package: {
+    name: 'hermes-parser',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
+  load: (pkg) => pkg.import(undefined, { sandbox: true }),
   parse(code, options) {
     return this.parse(code, options)
   },

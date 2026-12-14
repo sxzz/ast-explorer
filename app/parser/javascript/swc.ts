@@ -1,9 +1,6 @@
 import { genGetNodeLocation } from '~/composables/location'
-import {
-  detectMonacoLanguage,
-  getJsdelivrUrl,
-  importModule,
-} from '~/parser/utils'
+import { loadWasmBindgen } from '~/parser/package'
+import { detectMonacoLanguage } from '~/parser/utils'
 import type { Parser } from '..'
 import type * as Swc from '@swc/wasm-web'
 
@@ -48,13 +45,11 @@ export const swc: Parser<typeof Swc, Swc.ParseOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: '@swc/wasm-web',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/wasm-web.js`),
-  async init(url) {
-    const mod = await importModule(url)
-    await mod.default()
-    return mod
+  // The entry was renamed from `wasm-web.js` to `wasm.js`; `/+esm` finds both.
+  package: {
+    name: '@swc/wasm-web',
   },
+  load: loadWasmBindgen,
   async parse(code, options) {
     const result = await this.parse(code, { ...(options as any) })
     adjustSwcOffsetOfAst(result, result.span.start)

@@ -18,7 +18,9 @@ const graphqlParser: Parser<typeof GraphQL, GraphQL.ParseOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'graphql',
+  package: {
+    name: 'graphql',
+  },
   parse(code, options) {
     return this.parse(code, options)
   },

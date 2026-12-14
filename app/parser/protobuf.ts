@@ -16,8 +16,10 @@ const protobufjs: Parser<typeof Protobuf, Protobuf.IParseOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'protobufjs',
-  getModuleUrl: (pkgId) => `https://esm.sh/${pkgId}`,
+  package: {
+    name: 'protobufjs',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
   parse(code, options) {
     return this.parse(code, options)
   },

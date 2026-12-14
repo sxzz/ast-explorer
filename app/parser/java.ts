@@ -15,7 +15,9 @@ const javaParser: Parser<typeof JavaParser> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'java-parser',
+  package: {
+    name: 'java-parser',
+  },
   parse(code) {
     return this.parse(code)
   },

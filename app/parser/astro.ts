@@ -1,5 +1,5 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl, importModule } from '~/parser/utils'
+import { getJsdelivrUrl } from '~/parser/utils'
 import { astroTemplate } from './template'
 import type { LanguageOption, Parser } from './index'
 import type * as AstroRs from '@astrojs/compiler-binding'
@@ -18,11 +18,13 @@ const astroCompiler: Parser<typeof Astro, Astro.ParseOptions> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '@astrojs/compiler',
-  async init(moduleUrl) {
-    const mod = await importModule<typeof Astro>(moduleUrl)
-    const wasmURL = getJsdelivrUrl('@astrojs/compiler', '/dist/astro.wasm')
-    await mod.initialize({ wasmURL })
+  package: {
+    name: '@astrojs/compiler',
+  },
+  async load(pkg) {
+    // Go's `wasm_exec.js` defines globals such as `fs` and `process`.
+    const mod = await pkg.import<typeof Astro>(undefined, { sandbox: true })
+    await mod.initialize({ wasmURL: pkg.url('/dist/astro.wasm') })
     return mod
   },
   async parse(code, options) {
@@ -42,12 +44,15 @@ const astroCompilerRs: Parser<typeof AstroRs> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '@astrojs/compiler-rs',
-  getModuleUrl: (_pkgId, version) =>
-    getJsdelivrUrl(
-      `@astrojs/compiler-binding-wasm32-wasi${version ? `@${version}` : ''}`,
-      '/astro.wasi-browser.js/+esm',
-    ),
+  package: {
+    name: '@astrojs/compiler-rs',
+    // The browser build is published as a separate binding package.
+    entry: (_pkgId, version) =>
+      getJsdelivrUrl(
+        `@astrojs/compiler-binding-wasm32-wasi@${version}`,
+        '/astro.wasi-browser.js/+esm',
+      ),
+  },
   parse(code) {
     const result = this.parseAstroSync(code)
     return { ast: JSON.parse(result.ast), diagnostics: result.diagnostics }

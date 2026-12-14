@@ -1,4 +1,3 @@
-import { getJsdelivrUrl, getModuleVersion } from '~/parser/utils'
 import { typescriptTemplate } from '../template'
 import type { Parser } from '..'
 import type Typescript from 'ohos-typescript'
@@ -20,10 +19,11 @@ export const ohosTypescript: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: 'ohos-typescript-browserify',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, '/dist/index.min.js'),
-  interopDefault: true,
-  version: getModuleVersion,
+  package: {
+    name: 'ohos-typescript-browserify',
+    entry: '/dist/index.min.js',
+    interopDefault: true,
+  },
   parse(code, { scriptKind, ...options }) {
     return this.createSourceFile('foo.ts', code, options, true, scriptKind, {
       etsAnnotationsEnable: true,

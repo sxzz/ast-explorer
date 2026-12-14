@@ -9,3 +9,5 @@ node_modules
 .env
 .eslintcache
 dist
+/test-results
+/playwright-report

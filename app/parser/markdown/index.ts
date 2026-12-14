@@ -44,7 +44,9 @@ const remark: Parser<typeof Remark, RemarkOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'remark',
+  package: {
+    name: 'remark',
+  },
   async parse(code, options) {
     let processor = this.remark()
 
@@ -84,7 +86,9 @@ const comark: Parser<typeof Comark, ComarkOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'comark',
+  package: {
+    name: 'comark',
+  },
   parse(code, options) {
     // old versions of comark use `parse`
     const parse = this.parseMarkdown || (this as any).parse
@@ -108,7 +112,9 @@ const marked: Parser<typeof Marked, MarkedOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'marked',
+  package: {
+    name: 'marked',
+  },
   parse(code, options) {
     return this.marked.lexer(code, options)
   },

@@ -17,8 +17,10 @@ export const jsonToAst: Parser<typeof parse, parse.Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'json-to-ast',
-  interopDefault: true,
+  package: {
+    name: 'json-to-ast',
+    interopDefault: true,
+  },
   parse(code, options) {
     return this(code, { ...options })
   },

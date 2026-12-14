@@ -20,8 +20,10 @@ const solidityParser: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: '@solidity-parser/parser',
-  interopDefault: true,
+  package: {
+    name: '@solidity-parser/parser',
+    interopDefault: true,
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },

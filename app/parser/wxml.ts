@@ -13,7 +13,9 @@ export const wxmlParser: Parser<any, any> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '@wxml/parser',
+  package: {
+    name: '@wxml/parser',
+  },
   parse(code) {
     return this.parse(code)
   },

@@ -1,5 +1,4 @@
 import { getNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl, getModuleVersion } from '~/parser/utils'
 import type { Parser } from '..'
 import type * as Acorn from 'acorn'
 import type * as AcornLoose from 'acorn-loose'
@@ -27,9 +26,10 @@ export const acorn: Parser<typeof Acorn, Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'acorn',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/dist/acorn.mjs`),
-  version: getModuleVersion,
+  package: {
+    name: 'acorn',
+    entry: '/dist/acorn.mjs',
+  },
   parse(code, options) {
     const comments = options.comment ? [] : undefined
     const tokens = options.token ? [] : undefined
@@ -56,7 +56,7 @@ export const acornLoose: Parser<typeof AcornLoose, Options> = {
   ...(acorn as any),
   id: 'acorn-loose',
   label: 'acorn-loose',
-  pkgName: 'acorn-loose',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/+esm`),
-  version: undefined,
+  package: {
+    name: 'acorn-loose',
+  },
 }

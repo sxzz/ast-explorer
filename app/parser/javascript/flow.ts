@@ -1,5 +1,4 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { importModule } from '~/parser/utils'
 import type { Parser } from '..'
 
 // https://github.com/facebook/flow/tree/main/packages/flow-parser#options
@@ -43,9 +42,11 @@ export const flow: Parser<any, Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'flow-parser',
-  getModuleUrl: (pkgId) => `https://esm.sh/${pkgId}`,
-  init: (url) => importModule(url, { sandbox: true }),
+  package: {
+    name: 'flow-parser',
+    entry: (pkgId) => `https://esm.sh/${pkgId}`,
+  },
+  load: (pkg) => pkg.import(undefined, { sandbox: true }),
   parse(code, options) {
     return this.parse(code, { ...options })
   },

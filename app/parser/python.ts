@@ -1,6 +1,5 @@
-import { getJsonValue, getOffset, getValue } from '~/composables/location'
+import { defineNodeLocation, getOffset } from '~/composables/location'
 import { treeSitterPython } from '~/parser/tree-sitter'
-import { getJsdelivrUrl, getModuleVersion, importModule } from '~/parser/utils'
 import { code } from '~/state/editor'
 import { pythonTemplate } from './template'
 import type { LanguageOption, Parser } from './index'
@@ -28,11 +27,12 @@ const pyodide: Parser<Pyodide.PyodideAPI, Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'pyodide',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, '/pyodide.mjs'),
-  version: getModuleVersion,
-  async init(moduleUrl) {
-    const mod = await importModule<typeof Pyodide>(moduleUrl)
+  package: {
+    name: 'pyodide',
+    entry: '/pyodide.mjs',
+  },
+  async load(pkg) {
+    const mod = await pkg.import<typeof Pyodide>()
 
     const pyodide = await mod.loadPyodide({
       stdout: console.info,
@@ -73,17 +73,13 @@ def parse_code(code, options):
     return JSON.parse(result)
   },
 
-  getNodeLocation(node, ast) {
-    if (ast ? node.type !== 'Object' : typeof node !== 'object') return
+  getNodeLocation: defineNodeLocation((get) => {
+    if (!get(['type'])) return
 
-    const get = ast ? getJsonValue : getValue
-    const type = get(node, ['type'])
-    if (!type) return
-
-    const lineno = get(node, ['lineno'])
-    const col_offset = get(node, ['col_offset'])
-    const end_lineno = get(node, ['end_lineno'])
-    const end_col_offset = get(node, ['end_col_offset'])
+    const lineno = get(['lineno'])
+    const col_offset = get(['col_offset'])
+    const end_lineno = get(['end_lineno'])
+    const end_col_offset = get(['end_col_offset'])
     if (
       typeof lineno !== 'number' ||
       typeof col_offset !== 'number' ||
@@ -95,7 +91,7 @@ def parse_code(code, options):
     const start = getOffset(code.value, lineno, col_offset)
     const end = getOffset(code.value, end_lineno, end_col_offset)
     return [start, end]
-  },
+  }),
 }
 
 export const python: LanguageOption = {

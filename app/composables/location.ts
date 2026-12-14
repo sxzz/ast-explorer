@@ -116,22 +116,36 @@ export const locationKeyList = [
   'end_col_offset',
 ]
 
-export function genGetNodeLocation(
-  preset: keyof typeof nodeLocationFields,
+type NodeGetter = (path: Readonly<(string | number)[]>) => any
+
+/**
+ * Wraps a location reader so it works on both views of a node: the parsed
+ * object in the tree view, and its `json-to-ast` node in the JSON view.
+ */
+export function defineNodeLocation(
+  getRange: (get: NodeGetter) => Range | undefined,
 ): NonNullable<Parser['getNodeLocation']> {
   return (node: any, ast?: boolean) => {
     if (ast ? node.type !== 'Object' : typeof node !== 'object') return
+    return getRange((path) =>
+      ast ? getJsonValue(node, path) : getValue(node, path),
+    )
+  }
+}
 
-    const get = ast ? getJsonValue : getValue
-    const type = get(node, nodeLocationFields[preset].type)
-    if (!type) return
+export function genGetNodeLocation(
+  preset: keyof typeof nodeLocationFields,
+): NonNullable<Parser['getNodeLocation']> {
+  const fields = nodeLocationFields[preset]
+  return defineNodeLocation((get) => {
+    if (!get(fields.type)) return
 
-    const start = get(node, nodeLocationFields[preset].start)
-    const end = get(node, nodeLocationFields[preset].end)
+    const start = get(fields.start)
+    const end = get(fields.end)
     if (typeof start !== 'number' || typeof end !== 'number') return
 
     return [start, end]
-  }
+  })
 }
 export const getNodeLocation = genGetNodeLocation('startEnd')
 

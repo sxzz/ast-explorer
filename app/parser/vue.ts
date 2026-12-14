@@ -1,5 +1,4 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl, getModuleVersion } from '~/parser/utils'
 import { vueDomTemplate, vueTemplate } from './template'
 import type { LanguageOption, Parser } from './index'
 import type * as Vue3Dom from '@vue/compiler-dom'
@@ -18,10 +17,10 @@ const vue3Sfc: Parser<typeof Vue3Sfc, Vue3Sfc.SFCParseOptions> = {
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: '@vue/compiler-sfc',
-  getModuleUrl: (pkgId) =>
-    getJsdelivrUrl(pkgId, `/dist/compiler-sfc.esm-browser.js`),
-  version: getModuleVersion,
+  package: {
+    name: '@vue/compiler-sfc',
+    entry: '/dist/compiler-sfc.esm-browser.js',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },
@@ -68,9 +67,10 @@ const vue3DomParse: Parser<typeof Vue3Dom, Vue3Dom.ParserOptions> = {
     defaultValueType: 'javascript',
     editorLanguage: 'javascript',
   },
-  pkgName: '@vue/compiler-dom',
-  getModuleUrl: (pkgId) =>
-    getJsdelivrUrl(pkgId, `/dist/compiler-dom.esm-browser.js`),
+  package: {
+    name: '@vue/compiler-dom',
+    entry: '/dist/compiler-dom.esm-browser.js',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },
@@ -120,8 +120,10 @@ const vueEslintParser: Parser<
     defaultValue: { ecmaVersion: 'latest', sourceType: 'module' },
     editorLanguage: 'json',
   },
-  pkgName: 'vue-eslint-parser',
-  getModuleUrl: (pkgId) => `https://esm.sh/${pkgId}?bundle`,
+  package: {
+    name: 'vue-eslint-parser',
+    entry: (pkgId) => `https://esm.sh/${pkgId}?bundle`,
+  },
   parse(code, options) {
     return this.parse(code, { ...options, filePath: 'example.vue' })
   },

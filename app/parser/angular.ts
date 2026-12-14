@@ -27,7 +27,9 @@ const angularCompiler: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: '@angular/compiler',
+  package: {
+    name: '@angular/compiler',
+  },
   parse(code, options) {
     return this.parseTemplate(code, 'template.html', options)
   },
@@ -87,7 +89,9 @@ const angularHtmlParser: Parser<
     defaultValue: {},
     editorLanguage: 'json',
   },
-  pkgName: 'angular-html-parser',
+  package: {
+    name: 'angular-html-parser',
+  },
   parse(code) {
     return this.parse(code, angularHtmlParserOptionsForAngular)
   },

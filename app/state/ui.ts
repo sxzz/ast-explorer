@@ -1,5 +1,5 @@
 import { useLocalStorage, useMediaQuery, useToggle } from '@vueuse/core'
-import { computed } from 'vue'
+import { computed, shallowRef } from 'vue'
 import { STORAGE_PREFIX } from '~/state/constants'
 import { currentParser, currentParserGui } from './parser/parser'
 
@@ -17,6 +17,9 @@ export const toggleInputEditor = useToggle(showInputEditor)
 export const toggleOutput = useToggle(showOutput)
 
 export const isMobile = useMediaQuery('(max-width: 1023px)')
+
+/** The open dropdown menu, so opening one closes the others. */
+export const openDropdown = shallowRef<symbol>()
 
 export const outputView = useLocalStorage<'tree' | 'json'>(
   `${STORAGE_PREFIX}output-view`,

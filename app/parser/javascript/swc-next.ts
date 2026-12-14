@@ -1,5 +1,6 @@
 import { getNodeLocation } from '~/composables/location'
-import { detectMonacoLanguage, importModule } from '~/parser/utils'
+import { loadWasmBindgen } from '~/parser/package'
+import { detectMonacoLanguage } from '~/parser/utils'
 import type { Parser } from '../index.ts'
 import type * as Swc from '@swc-next/core-browser'
 
@@ -16,12 +17,10 @@ export const swcNext: Parser<typeof Swc, Swc.ParseApiOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: '@swc-next/core-browser',
-  async init(url) {
-    const mod = await importModule(url)
-    await mod.default() // init
-    return mod
+  package: {
+    name: '@swc-next/core-browser',
   },
+  load: loadWasmBindgen,
   parse(code, options) {
     try {
       const result = this.parseSync(code, { ...options })

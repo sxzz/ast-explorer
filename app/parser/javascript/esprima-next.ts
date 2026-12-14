@@ -1,5 +1,4 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl, getModuleVersion } from '~/parser/utils'
 import type { Parser } from '..'
 import type * as EsprimaNext from 'esprima-next'
 
@@ -17,9 +16,10 @@ export const esprimaNext: Parser<typeof EsprimaNext, EsprimaNext.Config> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'esprima-next',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, `/dist/esprima.min.js`),
-  version: getModuleVersion,
+  package: {
+    name: 'esprima-next',
+    entry: '/dist/esprima.min.js',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },

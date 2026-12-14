@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, shallowRef, watch, watchEffect } from 'vue'
+import { shallowRef, watch, watchEffect } from 'vue'
 import Loading from '~/components/Loading.vue'
 import { loadedMonaco, useMonacoLanguage } from '~/composables/monaco'
 import {
   editorCursor,
-  getSharedMonacoOptions,
   outputHoverRange,
+  sharedMonacoOptions,
   showEditorSettings,
 } from '~/state/editor'
 import { MonacoEditor } from '#components'
@@ -22,7 +22,6 @@ const container = shallowRef<{
   $editor: Monaco.editor.IStandaloneCodeEditor | undefined
 }>()
 
-const options = computed(() => getSharedMonacoOptions())
 const editorLanguage = useMonacoLanguage(() => props.language)
 
 watch(
@@ -82,7 +81,7 @@ if (props.input) {
     ref="container"
     v-model="code"
     :lang="editorLanguage"
-    :options="options"
+    :options="sharedMonacoOptions"
   >
     <Loading />
   </MonacoEditor>

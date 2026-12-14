@@ -30,7 +30,7 @@ const { branch } = useAppConfig()
 function editVersion() {
   // eslint-disable-next-line no-alert
   const newVersion = prompt(
-    'Enter a semver version, tag or URL (e.g. 1.0.0, ^1.2.3, next, https://example.com):',
+    'Enter a version, tag, or the URL of the package root or entry file (e.g. 1.0.0, ^1.2.3, next, https://cdn.jsdelivr.net/npm/pkg@1.0.0/):',
     displayVersion.value,
   )
   overrideVersion.value = newVersion || undefined
@@ -79,7 +79,7 @@ function editVersion() {
           {{ +parseCost.toFixed(1) }} ms
         </span>
         <a
-          v-if="currentParser.pkgName !== ''"
+          v-if="currentParser.package"
           flex="~ y-center"
           gap0.5
           text-soft
@@ -89,7 +89,7 @@ function editVersion() {
           :href="packageUrl"
           target="_blank"
         >
-          <span>{{ currentParser.pkgName }}</span>
+          <span>{{ currentParser.package.name }}</span>
           <template v-if="displayVersion">
             <span op50>@</span>
             <span
@@ -111,7 +111,7 @@ function editVersion() {
       </div>
 
       <div flex="~ y-center" gap0.5>
-        <AppTooltip v-if="currentParser.pkgName !== ''" text="Change Version">
+        <AppTooltip v-if="currentParser.package" text="Change Version">
           <button
             aria-label="Change Version"
             :disabled="!versionOverridable"

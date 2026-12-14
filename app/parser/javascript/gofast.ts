@@ -1,7 +1,6 @@
-import * as GoFast from '@joekav/go-fast'
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl } from '~/parser/utils'
 import type { Parser } from '..'
+import type * as GoFast from '@joekav/go-fast'
 
 export const gofast: Parser<typeof GoFast, GoFast.ParseOptions> = {
   id: 'go-fast',
@@ -17,17 +16,21 @@ export const gofast: Parser<typeof GoFast, GoFast.ParseOptions> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: '@joekav/go-fast',
-  getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, '/dist/go-fast.wasm'),
-  async init(url) {
+  package: {
+    name: '@joekav/go-fast',
+    entry: '/dist/browser.js',
+  },
+  async load(pkg) {
+    // Go's `wasm_exec.js` defines globals such as `fs` and `process`.
+    const mod = await pkg.import<typeof GoFast>(undefined, { sandbox: true })
     // @ts-expect-error browser init() requires wasmURL option
-    await GoFast.init({ wasmURL: url })
-    return GoFast
+    await mod.init({ wasmURL: pkg.url('/dist/go-fast.wasm') })
+    return mod
   },
   parse(code, options) {
     // @ts-expect-error types incorrectly show parse as async
-    const parsed = GoFast.parse(code, options) as GoFast.ParseResult
-    if (GoFast.isParseError(parsed)) {
+    const parsed = this.parse(code, options) as GoFast.ParseResult
+    if (this.isParseError(parsed)) {
       throw new Error(parsed.error)
     }
     return parsed

@@ -1,11 +1,5 @@
 import { getJsonValue } from '~/composables/location'
-import {
-  fetchVersion,
-  getJsdelivrUrl,
-  getModuleVersion,
-  importModule,
-} from '~/parser/utils'
-import { isUrl } from '~/state/url'
+import { compileWasm } from '~/parser/utils'
 import { typescriptTemplate } from '../template'
 import type { Parser } from '..'
 import type * as TypescriptAst from 'typescript-next/ast'
@@ -15,7 +9,6 @@ import type * as TypescriptWasm from 'typescript-next/wasm'
 export interface TypescriptWasmContext {
   api: TypescriptAsync.API
   ast: typeof TypescriptAst
-  version: string
 }
 export type TypescriptWasmOptions = TypescriptAsync.CreateSourceFileOptions
 
@@ -35,45 +28,29 @@ export const typescriptWasm: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: 'typescript',
-  defaultVersion: 'next',
-  version: getModuleVersion,
-  async init(_url, pkgId) {
-    if (isUrl(pkgId)) {
-      throw new Error(
-        'TypeScript (WASM) cannot be loaded from a URL. Please use a version number or tag instead.',
-      )
-    }
-
-    const version = await fetchVersion(pkgId)
-    const pkg = `typescript@${version}`
+  package: {
+    name: 'typescript',
+    version: 'next',
+  },
+  async load(pkg) {
+    // jsDelivr refuses to serve files as large as `tsc.wasm`
+    const wasmUrl = `https://unpkg.com/${pkg.sibling('@typescript/typescript-wasip1-wasm')}/lib/tsc.wasm`
     const [{ instantiateWasm, WasmTransport }, { API }, ast, wasmModule] =
       await Promise.all([
-        importModule<typeof TypescriptWasm>(
-          getJsdelivrUrl(pkg, '/dist/wasm/index.js'),
-        ),
-        importModule<typeof TypescriptAsync>(
-          getJsdelivrUrl(pkg, '/dist/api/async/api.js'),
-        ),
-        importModule<typeof TypescriptAst>(
-          getJsdelivrUrl(pkg, '/dist/ast/index.js'),
-        ),
-        // jsDelivr refuses to serve files as large as `tsc.wasm`
-        WebAssembly.compileStreaming(
-          fetch(
-            `https://unpkg.com/@typescript/typescript-wasip1-wasm@${version}/lib/tsc.wasm`,
-          ),
-        ),
+        pkg.import<typeof TypescriptWasm>('/dist/wasm/index.js'),
+        pkg.import<typeof TypescriptAsync>('/dist/api/async/api.js'),
+        pkg.import<typeof TypescriptAst>('/dist/ast/index.js'),
+        compileWasm(wasmUrl),
       ]).catch((error) => {
         throw new Error(
-          `Failed to load the WebAssembly build of TypeScript ${version}. It is only published for TypeScript 7.1 and later.`,
+          `Failed to load the WebAssembly build of TypeScript ${pkg.version}. It is only published for TypeScript 7.1 and later.`,
           { cause: error },
         )
       })
 
     const instance = await instantiateWasm(wasmModule)
     const api = new API({ transport: new WasmTransport({ instance }) })
-    return { api, ast, version }
+    return { api, ast }
   },
   async parse(code, options) {
     const retained = await this.api.createSourceFile('/foo.ts', code, options)

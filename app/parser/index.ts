@@ -22,6 +22,7 @@ import { sql } from './sql'
 import { svelte } from './svelte'
 import { vue } from './vue'
 import { wxml } from './wxml'
+import type { PackageContext, ParserPackage } from './package'
 import type { AsyncComponentLoader } from 'vue'
 import type { JsonNode, Range } from '~/composables/location'
 
@@ -64,23 +65,15 @@ export interface Parser<C = unknown, O = unknown> {
   label: string
   icon: string
   link?: string
-  pkgName: string
-  defaultVersion?: string
+  /** Where the parser is loaded from. Omit it for parsers that load nothing. */
+  package?: ParserPackage
+  /** Version shown for parsers without a `package`, e.g. "Browser API". */
+  versionLabel?: string
   /**
-   * Static version label, or a resolver for it. Defaults to the version in
-   * `package.json` of the resolved package. See also `getModuleVersion`.
+   * Creates the context `parse` and the other hooks are called with. Defaults
+   * to importing the package entry. Only called for parsers with a `package`.
    */
-  version?:
-    string | ((this: C | Promise<C>, pkgId: string) => string | Promise<string>)
-  versionOverridable?: boolean
-  getModuleUrl?: (pkgId: string, version?: string) => string
-  importMap?: ImportMap
-  init?: (
-    moduleUrl: string,
-    pkgId: string,
-    importMap?: ImportMap,
-  ) => C | Promise<C>
-  interopDefault?: boolean
+  load?: (pkg: PackageContext) => C | Promise<C>
   parse: (this: C, code: string, options: O) => unknown
   options: {
     configurable: boolean
@@ -101,6 +94,7 @@ export interface Parser<C = unknown, O = unknown> {
     (object: any, ast?: false): Range | undefined
   }
   nodeTitle?: string | ((this: C, value: any) => string | undefined)
+  /** Rewrites a value before it is shown in the tree. */
   onValue?: (this: C, node: any) => any
   valueHint?: (
     this: C,

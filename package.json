@@ -20,6 +20,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "nuxi typecheck",
+    "test:e2e": "playwright test",
     "lint": "eslint --cache",
     "format": "prettier --write .",
     "build-parser": "node --experimental-vm-modules scripts/build-parser-test.ts",
@@ -123,8 +124,9 @@
     "yaml-unist-parser": "catalog:parser",
     "yuku": "catalog:parser"
   },
-  "prettier": "@sxzz/prettier-config",
   "devDependencies": {
-    "@bjorn3/browser_wasi_shim": "catalog:"
-  }
+    "@bjorn3/browser_wasi_shim": "catalog:",
+    "@playwright/test": "catalog:"
+  },
+  "prettier": "@sxzz/prettier-config"
 }

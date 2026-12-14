@@ -20,6 +20,7 @@ catalog:
   '@iconify-json/ri': ^1.2.10
   '@iconify-json/vscode-icons': ^1.2.104
   '@nuxt/kit': ^4.7.1
+  '@playwright/test': ^1.66.0
   '@shikijs/monaco': ^4.6.0
   '@sxzz/eslint-config': ^8.9.2
   '@sxzz/prettier-config': ^2.4.0

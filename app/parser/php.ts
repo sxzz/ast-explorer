@@ -25,8 +25,10 @@ const phpParser: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: 'php-parser',
-  interopDefault: true,
+  package: {
+    name: 'php-parser',
+    interopDefault: true,
+  },
   parse(code, options) {
     const parser = new this({ ...options })
     return parser.parseCode(code, 'foo.php')

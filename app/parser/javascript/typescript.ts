@@ -1,4 +1,3 @@
-import { getModuleVersion } from '~/parser/utils'
 import { typescriptTemplate } from '../template'
 import type { Parser } from '..'
 import type Typescript from 'typescript'
@@ -20,9 +19,10 @@ export const typescript: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: 'typescript',
-  defaultVersion: '^6',
-  version: getModuleVersion,
+  package: {
+    name: 'typescript',
+    version: '^6',
+  },
   parse(code, { scriptKind, ...options }) {
     assertLegacyTypescript(this)
     return this.createSourceFile('foo.ts', code, options, true, scriptKind)

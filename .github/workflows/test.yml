@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  test:
+    uses: sxzz/workflows/.github/workflows/unit-test.yml@main
+    with:
+      lint: pnpm run lint && pnpm run build-parser
+      os-matrix: '"ubuntu-latest"'
+      node-versions: '"lts/*"'
+      # Playwright runs `nuxt generate` itself. Headless tests only need the
+      # headless shell, and the runner already has Chrome's system dependencies.
+      build: pnpm exec playwright install --only-shell chromium
+      test: pnpm run test:e2e

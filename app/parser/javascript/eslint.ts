@@ -1,6 +1,6 @@
+import { version as tsEslintVersion } from '@typescript-eslint/parser/package.json'
 import { h } from 'vue'
 import { genGetNodeLocation, getNodeLocation } from '~/composables/location'
-import { getModuleVersion } from '~/parser/utils'
 import { typescriptTemplate } from '../template'
 import type { Parser } from '..'
 import type * as TsEslint from '@typescript-eslint/parser'
@@ -21,9 +21,9 @@ export const espree: Parser<typeof Espree, Espree.Options> = {
     },
     editorLanguage: 'json',
   },
-  pkgName: 'espree',
-  getModuleUrl: (pkgId) => `https://cdn.skypack.dev/${pkgId}?min`,
-  version: getModuleVersion,
+  package: {
+    name: 'espree',
+  },
   parse(code, options) {
     return this.parse(code, { ...options })
   },
@@ -47,10 +47,13 @@ export const tsEslint: Parser<
     },
     editorLanguage: 'json',
   },
-  pkgName: '@typescript-eslint/parser',
-  init: () => import('#build/ts-eslint-parser'),
-  version: getModuleVersion,
-  versionOverridable: false,
+  package: {
+    name: '@typescript-eslint/parser',
+    // bundled at build time, see `modules/build-parser.ts`
+    version: tsEslintVersion,
+    overridable: false,
+  },
+  load: () => import('#build/ts-eslint-parser'),
   parse(code, options) {
     // Support hashbang parsing
     // https://github.com/typescript-eslint/typescript-eslint/issues/6500

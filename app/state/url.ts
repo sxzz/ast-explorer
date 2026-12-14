@@ -23,8 +23,10 @@ export function initUrlState() {
   if (state) {
     currentLanguageId.value = state.l
     currentParserId.value = state.p
-    rawOptions.value = state.o
     overrideVersion.value = state.v
+    // Hand-written links may leave out the options.
+    if (state.o == null) setDefaultOptions()
+    else rawOptions.value = state.o
   } else {
     setDefaultOptions()
   }
@@ -42,9 +44,4 @@ export function initUrlState() {
     location.hash = utoa(serialized)
     localStorage.setItem(LAST_STATE_KEY, serialized)
   })
-}
-
-const URL_RE = /https?:\/\//
-export function isUrl(text: string) {
-  return URL_RE.test(text)
 }
