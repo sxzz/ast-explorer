@@ -25,12 +25,17 @@ function changeLanguage(language: Language) {
     </template>
 
     <div flex flex-col>
-      <DropdownMenuItem v-for="(lang, id) in LANGUAGES" :key="id" as-child>
+      <!-- `preventDefault` keeps the menu open after a selection. -->
+      <DropdownMenuItem
+        v-for="(lang, id) in LANGUAGES"
+        :key="id"
+        as-child
+        @select.prevent="changeLanguage(id)"
+      >
         <DropdownItem
           :icon="lang.icon"
           :text="lang.label"
           :checked="currentLanguageId === id"
-          @click="changeLanguage(id)"
         />
       </DropdownMenuItem>
     </div>

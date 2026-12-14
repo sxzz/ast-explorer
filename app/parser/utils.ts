@@ -48,8 +48,9 @@ export function importModule<T = any>(
     if (patchWorker) {
       window.eval(`${hackWorker.toString()};\nhackWorker();`)
     }
-    const mod: Promise<any> = window.eval(`import(${JSON.stringify(url)})`)
-    return mod.finally(() => iframe.remove())
+    // Keep the iframe: the module may still use its globals, timers and
+    // `fetch` later, e.g. the Go runtime of wasm parsers.
+    return window.eval(`import(${JSON.stringify(url)})`)
   }
 
   if (importMap) {

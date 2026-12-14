@@ -22,7 +22,8 @@ const astroCompiler: Parser<typeof Astro, Astro.ParseOptions> = {
     name: '@astrojs/compiler',
   },
   async load(pkg) {
-    const mod = await pkg.import<typeof Astro>()
+    // Go's `wasm_exec.js` defines globals such as `fs` and `process`.
+    const mod = await pkg.import<typeof Astro>(undefined, { sandbox: true })
     await mod.initialize({ wasmURL: pkg.url('/dist/astro.wasm') })
     return mod
   },

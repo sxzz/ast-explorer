@@ -21,7 +21,8 @@ export const gofast: Parser<typeof GoFast, GoFast.ParseOptions> = {
     entry: '/dist/browser.js',
   },
   async load(pkg) {
-    const mod = await pkg.import<typeof GoFast>()
+    // Go's `wasm_exec.js` defines globals such as `fs` and `process`.
+    const mod = await pkg.import<typeof GoFast>(undefined, { sandbox: true })
     // @ts-expect-error browser init() requires wasmURL option
     await mod.init({ wasmURL: pkg.url('/dist/go-fast.wasm') })
     return mod

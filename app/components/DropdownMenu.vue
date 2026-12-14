@@ -9,8 +9,9 @@ import {
   ScrollAreaThumb,
   ScrollAreaViewport,
 } from 'reka-ui'
-import { onBeforeUnmount, shallowRef } from 'vue'
+import { onBeforeUnmount, shallowRef, watch } from 'vue'
 import { isDark } from '~/state/theme'
+import { openDropdown } from '~/state/ui'
 
 defineSlots<{
   default: () => unknown
@@ -20,6 +21,7 @@ defineSlots<{
   }) => unknown
 }>()
 
+const id = Symbol('dropdown')
 const open = shallowRef(false)
 const openedWithPointer = shallowRef(false)
 const closedWithPointer = shallowRef(false)
@@ -32,11 +34,27 @@ function clearCloseTimer() {
   }
 }
 
+function setOpen(value: boolean) {
+  open.value = value
+  if (value) openDropdown.value = id
+  else if (openDropdown.value === id) openDropdown.value = undefined
+}
+
 function openFromPointer() {
   clearCloseTimer()
   openedWithPointer.value = true
-  open.value = true
+  setOpen(true)
 }
+
+// Menus next to each other would overlap while the previous one waits for its
+// pointer close delay, so close it right away.
+watch(openDropdown, (active) => {
+  if (active === id || !open.value) return
+  clearCloseTimer()
+  closedWithPointer.value = openedWithPointer.value
+  openedWithPointer.value = false
+  open.value = false
+})
 
 function schedulePointerClose() {
   if (!openedWithPointer.value) return
@@ -45,12 +63,12 @@ function schedulePointerClose() {
   closeTimer = setTimeout(() => {
     closedWithPointer.value = true
     openedWithPointer.value = false
-    open.value = false
+    setOpen(false)
   }, 100)
 }
 
 function handleOpenChange(value: boolean) {
-  open.value = value
+  setOpen(value)
   if (!value) openedWithPointer.value = false
 }
 

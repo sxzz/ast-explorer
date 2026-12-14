@@ -1,0 +1,20 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  test:
+    uses: sxzz/workflows/.github/workflows/unit-test.yml@main
+    with:
+      lint: pnpm run lint && pnpm run build-parser
+      os-matrix: '"ubuntu-latest"'
+      node-versions: '"lts/*"'
+      # e2e tests run against the `nuxt generate` output.
+      build: NODE_OPTIONS=--max-old-space-size=7000 pnpm run generate
+      test: pnpm exec playwright install --with-deps chromium && pnpm run test:e2e

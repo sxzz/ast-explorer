@@ -2,6 +2,7 @@ import process from 'node:process'
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 3100
+const isCI = !!process.env.CI
 
 export default defineConfig({
   testDir: './e2e',
@@ -9,18 +10,24 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 60_000 },
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? 'github' : 'list',
+  forbidOnly: isCI,
+  retries: isCI ? 1 : 0,
+  // Mostly waiting on the network, so more workers than CPUs still help.
+  workers: isCI ? 4 : undefined,
+  reporter: isCI ? [['list'], ['github']] : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `pnpm dev --port ${PORT}`,
+    // CI tests the `nuxt generate` output with the production headers
+    // (`e2e/serve.json`, resolved from the served directory).
+    command: isCI
+      ? `pnpm exec serve .output/public -l ${PORT} -c ../../e2e/serve.json --no-clipboard --no-request-logging`
+      : `pnpm dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !isCI,
     timeout: 120_000,
   },
 })
