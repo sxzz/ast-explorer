@@ -15,6 +15,7 @@ jobs:
       lint: pnpm run lint && pnpm run build-parser
       os-matrix: '"ubuntu-latest"'
       node-versions: '"lts/*"'
-      # Playwright builds the site itself (`nuxt generate`) before the e2e tests.
-      build: pnpm exec playwright install --with-deps chromium
+      # Playwright runs `nuxt generate` itself. Headless tests only need the
+      # headless shell, and the runner already has Chrome's system dependencies.
+      build: pnpm exec playwright install --only-shell chromium
       test: pnpm run test:e2e
