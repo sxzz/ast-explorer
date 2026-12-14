@@ -6,6 +6,7 @@ AST Explorer is a client-only Nuxt app (`ssr: false`, deployed with `nuxt genera
 
 - `pnpm dev`: dev server. Pass `--host` to reach it from another machine.
 - `pnpm lint`, `pnpm typecheck`: run both before you commit. There are no unit tests.
+- `pnpm test:e2e`: Playwright tests against the `nuxt generate` output. Each parser loads from the CDN, so run single tests with `-g` while working.
 - `pnpm build`: production build. If it runs out of memory, set `NODE_OPTIONS=--max-old-space-size=7000`.
 - `pnpm build-parser`: checks that the bundled typescript-eslint parser (`scripts/build-parser.ts`) still builds and parses.
 

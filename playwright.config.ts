@@ -21,12 +21,12 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    // CI tests the `nuxt generate` output with the production headers
-    // (`e2e/serve.json`, resolved from the served directory).
-    command: isCI
-      ? `pnpm exec serve .output/public -l ${PORT} -c ../../e2e/serve.json --no-clipboard --no-request-logging`
-      : `pnpm dev --port ${PORT}`,
+    // Test the `nuxt generate` output with the production headers
+    // (`e2e/serve.json`, resolved from the served directory). It builds in
+    // seconds and loads much faster than the dev server.
+    command: `pnpm run generate && pnpm exec serve .output/public -l ${PORT} -c ../../e2e/serve.json --no-clipboard --no-request-logging`,
     url: `http://localhost:${PORT}`,
+    // Locally, a running `pnpm dev --port 3100` is reused, e.g. for debugging.
     reuseExistingServer: !isCI,
     timeout: 120_000,
   },

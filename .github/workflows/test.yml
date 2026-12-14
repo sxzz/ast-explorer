@@ -15,6 +15,6 @@ jobs:
       lint: pnpm run lint && pnpm run build-parser
       os-matrix: '"ubuntu-latest"'
       node-versions: '"lts/*"'
-      # e2e tests run against the `nuxt generate` output.
-      build: NODE_OPTIONS=--max-old-space-size=7000 pnpm run generate
-      test: pnpm exec playwright install --with-deps chromium && pnpm run test:e2e
+      # Playwright builds the site itself (`nuxt generate`) before the e2e tests.
+      build: pnpm exec playwright install --with-deps chromium
+      test: pnpm run test:e2e
