@@ -40,6 +40,7 @@
     "@iconify-json/vscode-icons": "catalog:",
     "@joekav/go-fast": "catalog:parser",
     "@nuxt/kit": "catalog:",
+    "@ruby/prism": "catalog:parser",
     "@shikijs/monaco": "catalog:",
     "@solidity-parser/parser": "catalog:parser",
     "@swc-next/core-browser": "catalog:parser",
@@ -122,5 +123,8 @@
     "yaml-unist-parser": "catalog:parser",
     "yuku": "catalog:parser"
   },
-  "prettier": "@sxzz/prettier-config"
+  "prettier": "@sxzz/prettier-config",
+  "devDependencies": {
+    "@bjorn3/browser_wasi_shim": "catalog:"
+  }
 }

@@ -16,6 +16,7 @@ allowBuilds:
 
 catalog:
   '@astral-sh/ruff-wasm-web': ^0.17.6
+  '@bjorn3/browser_wasi_shim': ^0.4.2
   '@iconify-json/ri': ^1.2.10
   '@iconify-json/vscode-icons': ^1.2.104
   '@nuxt/kit': ^4.7.1
@@ -66,6 +67,7 @@ catalogs:
     '@html-eslint/parser': ^0.70.0
     '@humanwhocodes/momoa': ^3.3.13
     '@joekav/go-fast': ^0.0.5
+    '@ruby/prism': ^2.2.0
     '@solidity-parser/parser': ^0.20.2
     '@swc-next/core-browser': ^0.10.0
     '@swc/wasm-web': ^1.16.22
