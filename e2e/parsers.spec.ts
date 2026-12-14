@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { utoa } from '../app/utils/url'
-import { KNOWN_BROKEN, PARSERS } from './parsers'
+import { PARSERS } from './parsers'
 
 interface UrlState {
   /** language id */
@@ -34,7 +34,6 @@ function versionLink(page: Page, pkgName: string) {
 test.describe('parses the code template', () => {
   for (const [language, parser] of PARSERS) {
     test(`${language} / ${parser}`, async ({ page }) => {
-      test.fail(parser in KNOWN_BROKEN, KNOWN_BROKEN[parser])
       await expectParsed(page, { l: language, p: parser })
     })
   }

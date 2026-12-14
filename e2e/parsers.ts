@@ -75,9 +75,3 @@ export const PARSERS: [language: string, parser: string][] = [
   ['general', 'js-code'],
   ['general', 'tree-sitter'],
 ]
-
-/** Parsers that are expected to fail, with the reason. Remove once fixed. */
-export const KNOWN_BROKEN: Record<string, string> = {
-  'astro-compiler-rs':
-    'Its WASI build starts a Worker from jsDelivr, which the browser blocks as cross-origin.',
-}

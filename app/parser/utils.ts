@@ -24,16 +24,19 @@ export function importModule<T = any>(
   url: string,
   {
     sandbox,
-    patchWorker,
+    workerUrl,
     importMap,
   }: {
     sandbox?: boolean
     importMap?: ImportMap
-    patchWorker?: boolean
+    /**
+     * Module script for every worker the module starts, in place of its own,
+     * which browsers block when it is on a CDN. Implies `sandbox`.
+     */
+    workerUrl?: string
   } = {},
 ): Promise<T> {
-  if (patchWorker) sandbox = true
-  if (sandbox) {
+  if (sandbox || workerUrl) {
     const iframe = document.createElement('iframe')
     iframe.style.display = 'none'
     iframe.src = 'about:blank'
@@ -45,9 +48,7 @@ export function importModule<T = any>(
     if (importMap) {
       appendImportMap(window.document, importMap)
     }
-    if (patchWorker) {
-      window.eval(`${hackWorker.toString()};\nhackWorker();`)
-    }
+    if (workerUrl) patchWorker(window, workerUrl)
     // Keep the iframe: the module may still use its globals, timers and
     // `fetch` later, e.g. the Go runtime of wasm parsers.
     return window.eval(`import(${JSON.stringify(url)})`)
@@ -59,46 +60,17 @@ export function importModule<T = any>(
   return import(/* @vite-ignore */ url)
 }
 
-function hackWorker() {
-  const workerPatchKey = Symbol.for('ast-explorer.worker-patch')
-
-  // @ts-expect-error - missing type for globalThis
-  if (globalThis[workerPatchKey]) return
-
-  // eslint-disable-next-line unicorn/no-unnecessary-global-this
-  const NativeWorker = globalThis.Worker
-
-  // eslint-disable-next-line unicorn/no-global-object-property-assignment
-  globalThis.Worker = new Proxy(NativeWorker, {
-    construct(Target, [input, options]): Worker {
-      const url = new URL(String(input), location.href)
-      const link = JSON.stringify(url.href)
-
-      const bootstrap = `${options.type === 'module' ? 'import' : 'importScripts'}(${link})`
-      const blobURL = URL.createObjectURL(
-        new Blob([bootstrap], { type: 'text/javascript' }),
-      )
-
-      try {
-        const worker: Worker = Reflect.construct(Target, [blobURL, options])
-        const nativeTerminate = worker.terminate.bind(worker)
-
-        worker.terminate = () => {
-          nativeTerminate()
-          URL.revokeObjectURL(blobURL)
-        }
-
-        return worker
-      } catch (error) {
-        URL.revokeObjectURL(blobURL)
-        throw error
-      }
-    },
+/** Starts workers from a same-origin blob that imports `workerUrl`. */
+function patchWorker(window: Window & typeof globalThis, workerUrl: string) {
+  const blobUrl = URL.createObjectURL(
+    new Blob([`import ${JSON.stringify(workerUrl)}`], {
+      type: 'text/javascript',
+    }),
+  )
+  window.Worker = new Proxy(window.Worker, {
+    construct: (Worker, [, options]) =>
+      new Worker(blobUrl, { ...options, type: 'module' }),
   })
-
-  // @ts-expect-error - missing type for globalThis
-  // eslint-disable-next-line unicorn/no-global-object-property-assignment
-  globalThis[workerPatchKey] = NativeWorker
 }
 
 function appendImportMap(document: Document, importMap: ImportMap) {

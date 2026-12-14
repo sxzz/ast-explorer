@@ -1,5 +1,5 @@
 import { genGetNodeLocation } from '~/composables/location'
-import { getJsdelivrUrl } from '~/parser/utils'
+import { getJsdelivrUrl, importModule } from '~/parser/utils'
 import { astroTemplate } from './template'
 import type { LanguageOption, Parser } from './index'
 import type * as AstroRs from '@astrojs/compiler-binding'
@@ -46,12 +46,24 @@ const astroCompilerRs: Parser<typeof AstroRs> = {
   },
   package: {
     name: '@astrojs/compiler-rs',
+  },
+  async load(pkg) {
     // The browser build is published as a separate binding package.
-    entry: (_pkgId, version) =>
-      getJsdelivrUrl(
-        `@astrojs/compiler-binding-wasm32-wasi@${version}`,
-        '/astro.wasi-browser.js/+esm',
-      ),
+    const binding = pkg.sibling('@astrojs/compiler-binding-wasm32-wasi')
+    const { dependencies = {} }: { dependencies?: Record<string, string> } =
+      await fetch(getJsdelivrUrl(binding, '/package.json')).then((r) =>
+        r.json(),
+      )
+    // `@napi-rs/wasm-runtime` accepts several emnapi majors as peers, so CDNs
+    // pair it with another one than the binding uses, unless told otherwise.
+    const deps = Object.entries(dependencies)
+      .filter(([name]) => name.startsWith('@emnapi/'))
+      .map(([name, version]) => `${name}@${version}`)
+    const getUrl = (file: string) =>
+      `https://esm.sh/${binding}/${file}?target=esnext&deps=${deps}`
+    return importModule(getUrl('astro.wasi-browser.js'), {
+      workerUrl: getUrl('wasi-worker-browser.mjs'),
+    })
   },
   parse(code) {
     const result = this.parseAstroSync(code)
