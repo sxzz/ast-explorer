@@ -186,6 +186,9 @@ catalogs:
     '@astral-sh/ruff-wasm-web':
       specifier: ^0.17.6
       version: 0.17.6
+    '@bjorn3/browser_wasi_shim':
+      specifier: ^0.4.2
+      version: 0.4.2
     '@iconify-json/ri':
       specifier: ^1.2.10
       version: 1.2.10
@@ -759,6 +762,10 @@ importers:
       yuku:
         specifier: catalog:parser
         version: 0.30.0
+    devDependencies:
+      '@bjorn3/browser_wasi_shim':
+        specifier: 'catalog:'
+        version: 0.4.2
 
 packages:
 
@@ -991,6 +998,9 @@ packages:
   '@babel/types@8.1.5':
     resolution: {integrity: sha512-mhkINmhKZEvtLntIA9t/ZT1x+1ESsywcPqoJz8gYfJLyn7R4MPiJrXTWb0u6dC0l3ztVmZTUirvs6GpIRq1StQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
+
+  '@bjorn3/browser_wasi_shim@0.4.2':
+    resolution: {integrity: sha512-/iHkCVUG3VbcbmEHn5iIUpIrh7a7WPiwZ3sHy4HZKZzBdSadwdddYDZAII2zBvQYV0Lfi8naZngPCN7WPHI/hA==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -6903,6 +6913,8 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 8.1.5
       '@babel/helper-validator-identifier': 8.1.5
+
+  '@bjorn3/browser_wasi_shim@0.4.2': {}
 
   '@cacheable/memory@2.2.0':
     dependencies:

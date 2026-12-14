@@ -16,6 +16,7 @@ allowBuilds:
 
 catalog:
   '@astral-sh/ruff-wasm-web': ^0.17.6
+  '@bjorn3/browser_wasi_shim': ^0.4.2
   '@iconify-json/ri': ^1.2.10
   '@iconify-json/vscode-icons': ^1.2.104
   '@nuxt/kit': ^4.7.1

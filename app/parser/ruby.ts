@@ -53,8 +53,6 @@ const prism: Parser<Prism, PrismParse.Options> = {
   getModuleUrl: (pkgId) => getJsdelivrUrl(pkgId, '/src/parsePrism.js'),
   version: getModuleVersion,
   async init(url, pkgId) {
-    // The JS deserializer and WASM binary must be from the same release, so
-    // pin the resolved version instead of loading both from a tag or range.
     const version: string = isUrl(pkgId)
       ? (await fetch(new URL('../package.json', url)).then((r) => r.json()))
           .version
@@ -64,15 +62,21 @@ const prism: Parser<Prism, PrismParse.Options> = {
       : getJsdelivrUrl(`@ruby/prism@${version}`, '/src/parsePrism.js')
     const [{ parsePrism }, { WASI }, wasm] = await Promise.all([
       importModule<typeof PrismParse>(moduleUrl),
-      importJsdelivr('@bjorn3/browser_wasi_shim@0.4.2', '/dist/index.js'),
+      importJsdelivr<typeof import('@bjorn3/browser_wasi_shim')>(
+        '@bjorn3/browser_wasi_shim@0.4',
+        '/dist/index.js',
+      ),
       WebAssembly.compileStreaming(fetch(new URL('prism.wasm', moduleUrl))),
     ])
     const wasi = new WASI([], [], [])
     const instance = await WebAssembly.instantiate(wasm, {
       wasi_snapshot_preview1: wasi.wasiImport,
     })
-    wasi.initialize(instance)
-    return { version, parse: parsePrism.bind(null, instance.exports) }
+    wasi.initialize(instance as any)
+    return {
+      version,
+      parse: parsePrism.bind(null, instance.exports),
+    }
   },
   parse(code, options) {
     const bytes = new TextEncoder().encode(code)

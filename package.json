@@ -123,5 +123,8 @@
     "yaml-unist-parser": "catalog:parser",
     "yuku": "catalog:parser"
   },
-  "prettier": "@sxzz/prettier-config"
+  "prettier": "@sxzz/prettier-config",
+  "devDependencies": {
+    "@bjorn3/browser_wasi_shim": "catalog:"
+  }
 }
