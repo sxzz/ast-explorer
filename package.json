@@ -22,7 +22,7 @@
     "typecheck": "nuxi typecheck",
     "test:e2e": "playwright test",
     "lint": "eslint --cache",
-    "format": "prettier --write .",
+    "format": "oxfmt",
     "build-parser": "node --experimental-vm-modules scripts/build-parser-test.ts",
     "release": "bumpp && node scripts/release.ts",
     "postinstall": "nuxt prepare"
@@ -47,7 +47,6 @@
     "@swc-next/core-browser": "catalog:parser",
     "@swc/wasm-web": "catalog:parser",
     "@sxzz/eslint-config": "catalog:",
-    "@sxzz/prettier-config": "catalog:",
     "@types/css-tree": "catalog:parser",
     "@types/json-to-ast": "catalog:parser",
     "@typescript-eslint/parser": "catalog:parser",
@@ -88,6 +87,7 @@
     "nuxt-monaco-editor": "catalog:",
     "ohos-typescript": "catalog:parser",
     "oxc-parser": "catalog:parser",
+    "oxfmt": "catalog:",
     "parse5": "catalog:parser",
     "php-parser": "catalog:parser",
     "postcss": "catalog:parser",
@@ -127,6 +127,5 @@
   "devDependencies": {
     "@bjorn3/browser_wasi_shim": "catalog:",
     "@playwright/test": "catalog:"
-  },
-  "prettier": "@sxzz/prettier-config"
+  }
 }

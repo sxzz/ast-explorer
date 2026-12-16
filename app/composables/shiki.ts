@@ -10,7 +10,8 @@ export const shikiTheme = computed(() =>
 export const highlighter = shallowRef<HighlighterCore>()
 
 let highlighterModule:
-  Promise<typeof import('~/monaco/highlighter')> | undefined
+  | Promise<typeof import('~/monaco/highlighter')>
+  | undefined
 function importHighlighter() {
   return (highlighterModule ||= import('~/monaco/highlighter'))
 }

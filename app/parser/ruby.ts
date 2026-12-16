@@ -68,7 +68,7 @@ const prism: Parser<Prism, PrismParse.Options> = {
   parse(code, options) {
     const bytes = new TextEncoder().encode(code)
     // Prism 2.0 changed the input from a string to a byte array.
-    const source = Number.parseInt(this.version ?? '') < 2 ? code : bytes
+    const source = Number(this.version?.split('.', 1)[0]) < 2 ? code : bytes
     const result = this.parse(source as Uint8Array, options)
     editorOffsets = getEditorOffsets(bytes, code.length)
     return result

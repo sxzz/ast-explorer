@@ -69,7 +69,8 @@ const highlightRange = computed(() => {
 })
 
 let decorationsCollection:
-  Monaco.editor.IEditorDecorationsCollection | undefined
+  | Monaco.editor.IEditorDecorationsCollection
+  | undefined
 
 function highlight() {
   decorationsCollection?.clear()

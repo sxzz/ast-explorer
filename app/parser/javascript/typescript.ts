@@ -64,7 +64,7 @@ export const typescript: Parser<
 
 // TypeScript 7 is a native port; its package only exports the version.
 export function isLegacyTypescript(ts: typeof Typescript): boolean {
-  return Number.parseInt(ts.versionMajorMinor) < 7
+  return Number(ts.versionMajorMinor.split('.', 1)[0]) < 7
 }
 
 export function assertLegacyTypescript(ts: typeof Typescript): void {
