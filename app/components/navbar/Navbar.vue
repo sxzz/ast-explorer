@@ -38,12 +38,13 @@ function editVersion() {
 </script>
 
 <template>
-  <header flex="~ wrap y-center" relative justify-between gap3 px4 py2.5>
+  <header
+    class="relative flex flex-wrap flex-y-center justify-between gap3 px4 py2.5"
+  >
     <div
-      flex="~ wrap y-center gap5"
-      max-sm="w-full flex-col items-start flex-gap3"
+      class="flex flex-wrap flex-y-center gap5 max-sm:w-full max-sm:flex-col max-sm:items-start max-sm:gap3"
     >
-      <div flex="~ y-center" gap2>
+      <div class="flex flex-y-center gap2">
         <AppLogo />
         <h1 class="text-lg font-semibold leading-none tracking-tight">
           AST Explorer
@@ -57,21 +58,23 @@ function editVersion() {
 
       <div class="h-5 w-px bg-$c-border max-sm:hidden" />
 
-      <div flex="~ wrap y-center" gap3>
+      <div class="flex flex-wrap flex-y-center gap3">
         <NavbarLanguageSelect />
-        <span text-mute op50>/</span>
+        <span class="text-mute op50">/</span>
         <ParserSelect />
         <ParserOptions
           v-if="currentParser.options.configurable"
           aria-label="Parser Options"
-          nav-button
+          class="nav-button"
           tooltip="Parser Options"
         />
       </div>
     </div>
 
-    <div flex="~ wrap y-center" gap3 max-sm="w-full flex-col items-start">
-      <div flex="~ y-center" gap3 text-sm>
+    <div
+      class="flex flex-wrap flex-y-center gap3 max-sm:w-full max-sm:flex-col max-sm:items-start"
+    >
+      <div class="flex flex-y-center gap3 text-sm">
         <span
           class="inline-flex items-center gap-1 rounded-full bg-$c-accent-tint px-2 py-0.5 text-[0.8125rem] text-accent font-mono"
         >
@@ -80,18 +83,13 @@ function editVersion() {
         </span>
         <a
           v-if="currentParser.package"
-          flex="~ y-center"
-          gap0.5
-          text-soft
-          font-mono
-          transition-colors
-          hover:text-base
+          class="flex flex-y-center gap0.5 text-soft font-mono transition-colors hover:text-base"
           :href="packageUrl"
           target="_blank"
         >
           <span>{{ currentParser.package.name }}</span>
           <template v-if="displayVersion">
-            <span op50>@</span>
+            <span class="op50">@</span>
             <span
               :class="[
                 isUrlVersion && 'text-blue-500 dark:text-blue-400',
@@ -102,7 +100,7 @@ function editVersion() {
             >
             <small
               v-if="overrideVersion && overrideVersion !== displayVersion"
-              op50
+              class="op50"
             >
               ({{ overrideVersion }})
             </small>
@@ -110,16 +108,16 @@ function editVersion() {
         </a>
       </div>
 
-      <div flex="~ y-center" gap0.5>
+      <div class="flex flex-y-center gap0.5">
         <AppTooltip v-if="currentParser.package" text="Change Version">
           <button
             aria-label="Change Version"
             :disabled="!versionOverridable"
             :class="!versionOverridable && 'cursor-not-allowed op30'"
-            nav-button
+            class="nav-button"
             @click="editVersion"
           >
-            <div i-ri:edit-line />
+            <div class="i-ri:edit-line" />
           </button>
         </AppTooltip>
         <AppTooltip v-if="currentParser.link" text="Open Documentation">
@@ -127,10 +125,9 @@ function editVersion() {
             aria-label="Open Documentation"
             :href="currentParser.link"
             target="_blank"
-            flex="~ center"
-            nav-button
+            class="flex nav-button flex-center"
           >
-            <div i-ri:book-2-line />
+            <div class="i-ri:book-2-line" />
           </a>
         </AppTooltip>
 
@@ -141,38 +138,42 @@ function editVersion() {
             aria-label="Toggle Side Bar"
             :class="(!showSidebar || !sidebarAvailable) && 'op-40'"
             :disabled="!sidebarAvailable"
-            nav-button
+            class="nav-button"
             @click="toggleSidebar()"
           >
-            <div i-ri:list-settings-line />
+            <div class="i-ri:list-settings-line" />
           </button>
         </AppTooltip>
         <AppTooltip text="Toggle Input Editor">
           <button
             aria-label="Toggle Input Editor"
             :class="!showInputEditor && 'op-40'"
-            nav-button
+            class="nav-button"
             @click="toggleInputEditor()"
           >
-            <div i-ri:code-block />
+            <div class="i-ri:code-block" />
           </button>
         </AppTooltip>
         <AppTooltip text="Toggle Output Result">
           <button
             aria-label="Toggle Output Result"
             :class="!showOutput && 'op-40'"
-            nav-button
+            class="nav-button"
             @click="toggleOutput()"
           >
-            <div i-ri:node-tree />
+            <div class="i-ri:node-tree" />
           </button>
         </AppTooltip>
 
         <span class="mx-1 h-4 w-px bg-$c-border" />
 
         <AppTooltip text="Toggle Dark Mode">
-          <button aria-label="Toggle Dark Mode" nav-button @click="toggleDark">
-            <div i-ri:sun-line dark:i-ri:moon-line />
+          <button
+            aria-label="Toggle Dark Mode"
+            class="nav-button"
+            @click="toggleDark"
+          >
+            <div class="i-ri:sun-line dark:i-ri:moon-line" />
           </button>
         </AppTooltip>
         <AppTooltip text="GitHub">
@@ -180,25 +181,20 @@ function editVersion() {
             href="https://github.com/sxzz/ast-explorer"
             target="_blank"
             aria-label="GitHub"
-            nav-button
+            class="nav-button"
           >
-            <div i-ri:github-line />
+            <div class="i-ri:github-line" />
           </a>
         </AppTooltip>
         <AppTooltip text="Sponsor">
           <a
             href="https://github.com/sponsors/sxzz"
             target="_blank"
-            flex="~ center"
+            class="group flex nav-button flex-center"
             aria-label="Sponsor"
-            group
-            nav-button
           >
             <div
-              i-ri:heart-3-line
-              group-hover:i-ri:heart-3-fill
-              text-pink-400
-              group-hover:text-pink-400
+              class="i-ri:heart-3-line group-hover:i-ri:heart-3-fill text-pink-400 group-hover:text-pink-400"
             />
           </a>
         </AppTooltip>

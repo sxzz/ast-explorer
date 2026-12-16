@@ -24,10 +24,10 @@ const token = useOption('token', false)
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>sourceType</span>
-      <select v-model="sourceType" w-full>
+      <select v-model="sourceType" class="w-full">
         <option value="script">script</option>
         <option value="module">module</option>
         <option value="commonjs">commonjs</option>
@@ -36,7 +36,7 @@ const token = useOption('token', false)
 
     <label>
       <span>ecmaVersion</span>
-      <input v-model="ecmaVersion" w-full />
+      <input v-model="ecmaVersion" class="w-full" />
     </label>
 
     <label>

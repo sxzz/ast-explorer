@@ -93,7 +93,7 @@ watchEffect(() => {
 <template>
   <template v-if="!isLiteral">
     <AstBrackets :data="rawValue" open>
-      <div v-if="hasChildren" ml6>
+      <div v-if="hasChildren" class="ml6">
         <template v-for="key of rawValueKeys" :key="key">
           <AstProperty
             v-if="!shouldHideKey(key)"
@@ -106,33 +106,27 @@ watchEffect(() => {
     </AstBrackets>
   </template>
   <span v-else>
-    <span v-if="isFunction" whitespace-pre
-      ><span italic text="$c-ast-keyword">ƒ</span>&nbsp;<span
-        text="$c-ast-function"
+    <span v-if="isFunction" class="whitespace-pre"
+      ><span class="text-$c-ast-keyword italic">ƒ</span>&nbsp;<span
+        class="text-$c-ast-function"
         v-text="literal!.text"
-      /><span op70>()</span></span
+      /><span class="op70">()</span></span
     >
     <span
       v-else
       :style="{ color: `var(--c-ast-${literal!.color})` }"
-      whitespace-pre
+      class="whitespace-pre"
       v-text="literal!.text"
     />
     <span
       v-if="valueHint"
       title="Copy"
-      inline-flex
-      cursor-copy
-      select-none
-      items-center
-      gap1
-      whitespace-pre
-      op40
+      class="inline-flex cursor-copy select-none items-center gap1 whitespace-pre op40"
       @click="copyHint"
     >
       <span> ({{ valueHint }})</span>
       <div v-if="copied" class="i-ri:check-line inline-block text-green" />
     </span>
-    <span op70>,</span>
+    <span class="op70">,</span>
   </span>
 </template>

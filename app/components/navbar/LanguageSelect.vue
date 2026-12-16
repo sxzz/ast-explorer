@@ -14,8 +14,7 @@ function changeLanguage(language: Language) {
   <DropdownMenu>
     <template #trigger="{ openFromPointer, schedulePointerClose }">
       <button
-        flex="~ center"
-        gap1
+        class="flex flex-center gap1"
         @mouseenter="openFromPointer"
         @mouseleave="schedulePointerClose"
       >
@@ -24,7 +23,7 @@ function changeLanguage(language: Language) {
       </button>
     </template>
 
-    <div flex flex-col>
+    <div class="flex flex-col">
       <!-- `preventDefault` keeps the menu open after a selection. -->
       <DropdownMenuItem
         v-for="(lang, id) in LANGUAGES"

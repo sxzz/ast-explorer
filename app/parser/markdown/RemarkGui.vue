@@ -13,7 +13,7 @@ const raw = useOption('raw')
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <AppSwitch v-model="mdx" />
       <span>use remark-mdx</span>

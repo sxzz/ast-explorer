@@ -10,7 +10,7 @@ const end = computed(() => (Array.isArray(props.data) ? ']' : '}'))
 </script>
 
 <template>
-  <span op70>{{ start }}{{ open ? '' : '&nbsp;' }}</span>
+  <span class="op70">{{ start }}{{ open ? '' : '&nbsp;' }}</span>
   <slot />
-  <span op70>{{ open ? '' : '&nbsp;' }}{{ end }}</span>
+  <span class="op70">{{ open ? '' : '&nbsp;' }}{{ end }}</span>
 </template>

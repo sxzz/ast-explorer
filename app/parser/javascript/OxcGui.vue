@@ -13,15 +13,15 @@ const showSemanticErrors = useOption('showSemanticErrors', false, true)
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>filename</span>
-      <input v-model="filename" w-full />
+      <input v-model="filename" class="w-full" />
     </label>
 
     <label>
       <span>sourceType</span>
-      <select v-model="sourceType" w-full>
+      <select v-model="sourceType" class="w-full">
         <option value="script">script</option>
         <option value="module">module</option>
       </select>

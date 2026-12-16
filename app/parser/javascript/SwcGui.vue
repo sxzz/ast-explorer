@@ -33,7 +33,7 @@ watch(language, (language) => {
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>Language</span>
       <select v-model="language">
@@ -54,7 +54,7 @@ watch(language, (language) => {
     </label>
 
     <template v-if="language === 'ecmascript'">
-      <label ml6>
+      <label class="ml6">
         <AppSwitch v-model="decoratorsBeforeExport" />
         <span>beforeExport</span>
       </label>

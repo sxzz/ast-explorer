@@ -126,20 +126,15 @@ defineExpose({ isFocusing })
   <div
     v-if="show"
     ref="container"
-    relative
-    w-fit
+    class="relative w-fit"
     :class="isFocusing && exactFocusing && 'ast-highlight'"
     @mouseover="handleMouseOver"
     @mouseleave="handleMouseLeave"
   >
     <span
       v-if="openable"
-      left="-3.5"
-      :text="open ? 'red-400' : 'green-400'"
-      absolute
-      select-none
-      font-semibold
-      op70
+      class="absolute left--3.5 select-none font-semibold op70"
+      :class="open ? 'text-red-400' : 'text-green-400'"
       >{{ open ? '-' : '+' }}</span
     >
     <span v-if="key">
@@ -149,12 +144,12 @@ defineExpose({ isFocusing })
         @click="toggleOpen"
         v-text="key"
       />
-      <span op70>:&nbsp;</span>
+      <span class="op70">:&nbsp;</span>
     </span>
     <span v-if="title">
       <span
         :class="keyClass"
-        text="$c-ast-type"
+        class="text-$c-ast-type"
         @click="toggleOpen"
         v-text="title"
       />&nbsp;</span

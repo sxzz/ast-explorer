@@ -28,10 +28,10 @@ const babel = useOption('babel')
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>sourceType</span>
-      <select v-model="sourceType" w-full>
+      <select v-model="sourceType" class="w-full">
         <option value="unambiguous">unambiguous</option>
         <option value="module">module</option>
         <option value="script">script</option>
@@ -40,7 +40,7 @@ const babel = useOption('babel')
 
     <label>
       <span>flow</span>
-      <select v-model="flow" w-full>
+      <select v-model="flow" class="w-full">
         <option value="all">all</option>
         <option value="detect">detect</option>
       </select>
@@ -53,12 +53,12 @@ const babel = useOption('babel')
 
     <label>
       <AppSwitch v-model="enableExperimentalComponentSyntax" />
-      <span text-11px>enableExperimentalComponentSyntax</span>
+      <span class="text-11px">enableExperimentalComponentSyntax</span>
     </label>
 
     <label>
       <AppSwitch v-model="enableExperimentalFlowMatchSyntax" />
-      <span text-11px>enableExperimentalFlowMatchSyntax</span>
+      <span class="text-11px">enableExperimentalFlowMatchSyntax</span>
     </label>
 
     <label>

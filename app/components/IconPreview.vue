@@ -13,7 +13,7 @@ withDefaults(
     v-if="value.startsWith('https://')"
     :src="value"
     :style="{ width: size, height: size }"
-    object-contain
+    class="object-contain"
   />
   <div v-else :class="value" :style="{ width: size, height: size }" />
 </template>

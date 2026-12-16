@@ -21,8 +21,8 @@ const records = useOption('records')
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
-    <h3 border-t pt1 text-center font-bold>Basic options</h3>
+  <div class="flex flex-col gap2 text-sm font-mono">
+    <h3 class="border-t pt1 text-center font-bold">Basic options</h3>
     <label>
       <AppSwitch v-model="types" />
       <span>types</span>
@@ -43,7 +43,7 @@ const records = useOption('records')
       <AppSwitch v-model="tokens" />
       <span>tokens</span>
     </label>
-    <h3 border-t pt1 text-center font-bold>Language features</h3>
+    <h3 class="border-t pt1 text-center font-bold">Language features</h3>
     <label>
       <AppSwitch v-model="enums" />
       <span>enums</span>

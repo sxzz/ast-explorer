@@ -8,20 +8,15 @@ const wasmUrl = useOption('wasmUrl')
 </script>
 
 <template>
-  <div flex="~ col" gap2 font-mono>
-    <label flex flex-col gap1>
+  <div class="flex flex-col gap2 font-mono">
+    <label class="flex flex-col gap1">
       <span>WASM:</span>
       <textarea
         v-model="wasmUrl"
-        h-32
-        border
-        rounded-md
-        px1
-        py0.5
-        accent-current
+        class="h-32 border rounded-md px1 py0.5 accent-current"
       />
     </label>
-    <div text-right>
+    <div class="text-right">
       <a
         href="https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers"
         target="_blank"

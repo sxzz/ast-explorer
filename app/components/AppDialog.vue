@@ -32,38 +32,28 @@ function closeDialog() {
   <dialog
     ref="dialog"
     :aria-label="title"
-    gap="0.5"
+    class="flex-col gap-0.5 border border-base rounded-xl bg-elev shadow-2xl outline-none open:flex backdrop:bg-black:50 backdrop:backdrop-blur-md"
     tabindex="-1"
-    flex-col
-    border
-    border-base
-    rounded-xl
-    bg-elev
-    shadow-2xl
-    outline-none
-    open:flex
-    backdrop:bg-black:50
-    backdrop:backdrop-blur-md
     @click="handleDialogClick"
     @close="closeDialog"
   >
-    <div flex="~ y-center" gap2 border-b border-base px5 py3>
+    <div class="flex flex-y-center gap2 border-b border-base px5 py3">
       <h2 class="text-base font-semibold">{{ title }}</h2>
       <AppTooltip v-if="docs" :portal="false" text="Reference Documentation">
         <a
           aria-label="Reference Documentation"
           :href="docs"
           target="_blank"
-          nav-button
+          class="nav-button"
         >
-          <div i-ri:book-2-line />
+          <div class="i-ri:book-2-line" />
         </a>
       </AppTooltip>
-      <div flex="~ y-center" ml-auto gap0.5>
+      <div class="ml-auto flex flex-y-center gap0.5">
         <slot name="actions" />
         <AppTooltip :portal="false" text="Close">
-          <button aria-label="Close" nav-button @click="closeDialog">
-            <div i-ri:close-line />
+          <button aria-label="Close" class="nav-button" @click="closeDialog">
+            <div class="i-ri:close-line" />
           </button>
         </AppTooltip>
       </div>

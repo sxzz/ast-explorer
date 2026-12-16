@@ -25,10 +25,7 @@ const contentSummary = computed(() => {
 <template>
   <AstBrackets :data>
     <span
-      cursor-pointer
-      font-italic
-      op70
-      hover:underline
+      class="cursor-pointer font-italic op70 hover:underline"
       @click="emit('toggle')"
       v-text="contentSummary"
     />

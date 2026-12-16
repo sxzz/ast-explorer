@@ -21,15 +21,15 @@ import {
 
 <template>
   <Suspense>
-    <main flex="~ col" lg:h-screen>
+    <main class="flex flex-col lg:h-screen">
       <TooltipProvider
         :delay-duration="500"
         :skip-delay-duration="150"
         disable-hoverable-content
       >
-        <Navbar border-b border-base />
+        <Navbar class="border-b border-base" />
 
-        <div min-h-0 flex flex-1 flex-col gap0 lg:flex-row>
+        <div class="min-h-0 flex flex-1 flex-col gap0 lg:flex-row">
           <SplitterGroup
             v-if="!isMobile"
             id="ast-layout"
@@ -45,7 +45,7 @@ import {
               :max-size="40"
               class="ast-splitter-panel"
             >
-              <AppSideBar h-full overflow-auto bg-elev />
+              <AppSideBar class="h-full overflow-auto bg-elev" />
             </SplitterPanel>
             <SplitterResizeHandle
               v-if="showSidebar && sidebarAvailable"
@@ -69,7 +69,7 @@ import {
                   :min-size="15"
                   class="ast-splitter-panel"
                 >
-                  <InputContainer h-full min-w-0 py1 />
+                  <InputContainer class="h-full min-w-0 py1" />
                 </SplitterPanel>
                 <SplitterResizeHandle
                   v-if="showInputEditor && showOutput"
@@ -83,7 +83,7 @@ import {
                   :min-size="15"
                   class="ast-splitter-panel"
                 >
-                  <OutputContainer h-full min-w-0 py1 />
+                  <OutputContainer class="h-full min-w-0 py1" />
                 </SplitterPanel>
               </SplitterGroup>
             </SplitterPanel>
@@ -92,21 +92,24 @@ import {
           <template v-else>
             <AppSideBar
               v-show="showSidebar && sidebarAvailable"
-              overflow-auto
-              border-b
-              border-base
-              bg-elev
+              class="overflow-auto border-b border-base bg-elev"
             />
-            <InputContainer v-show="showInputEditor" min-w-0 flex-1 py1 />
-            <div v-show="showInputEditor && showOutput" border-t border-base />
-            <OutputContainer v-show="showOutput" min-w-0 flex-1 py1 />
+            <InputContainer
+              v-show="showInputEditor"
+              class="min-w-0 flex-1 py1"
+            />
+            <div
+              v-show="showInputEditor && showOutput"
+              class="border-t border-base"
+            />
+            <OutputContainer v-show="showOutput" class="min-w-0 flex-1 py1" />
           </template>
         </div>
       </TooltipProvider>
     </main>
 
     <template #fallback>
-      <div h-screen w-screen>
+      <div class="h-screen w-screen">
         <Loading />
       </div>
     </template>

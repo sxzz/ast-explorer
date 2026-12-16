@@ -25,17 +25,17 @@ const languageVersion = useOption(
 </script>
 
 <template>
-  <div v-if="!supported" flex="~ col" items-start gap2 text-sm>
+  <div v-if="!supported" class="flex flex-col items-start gap2 text-sm">
     <p>
       TypeScript {{ ts.version }} is not supported here. TypeScript 7 and later
       only ship as a native build, which the TypeScript (WASM) parser runs.
     </p>
-    <button pill-button @click="setParserId('typescript-wasm')">
+    <button class="pill-button" @click="setParserId('typescript-wasm')">
       Switch to TypeScript (WASM)
     </button>
   </div>
-  <div v-else flex="~ col" gap2 text-sm font-mono>
-    <label flex="~ col" gap1>
+  <div v-else class="flex flex-col gap2 text-sm font-mono">
+    <label class="flex flex-col gap1">
       <span>sourceType</span>
       <select v-model="scriptKind">
         <option
@@ -50,7 +50,7 @@ const languageVersion = useOption(
       </select>
     </label>
 
-    <label flex="~ col" gap1>
+    <label class="flex flex-col gap1">
       <span>languageVersion</span>
       <select v-model="languageVersion">
         <option

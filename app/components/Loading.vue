@@ -1,5 +1,5 @@
 <template>
-  <div flex="~ col center" h-full w-full gap3>
+  <div class="h-full w-full flex flex-col flex-center gap3">
     <div class="relative h-12 w-12">
       <div
         class="absolute inset-0 animate-spin border-2 border-$c-border rounded-full border-dashed"

@@ -25,11 +25,10 @@ watchEffect(() => {
 <template>
   <AppDialog
     v-model="showAstTreeStyles"
-    h-100
-    w-200
+    class="h-100 w-200"
     title="AST Tree Styles"
     docs="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference#index"
   >
-    <CodeEditor v-model="raw" language="json" min-h-0 w-full flex-1 />
+    <CodeEditor v-model="raw" language="json" class="min-h-0 w-full flex-1" />
   </AppDialog>
 </template>

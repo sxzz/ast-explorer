@@ -1,6 +1,5 @@
 import {
   defineConfig,
-  presetAttributify,
   presetIcons,
   presetWind3,
   transformerDirectives,
@@ -33,10 +32,7 @@ export default defineConfig({
     },
   },
   presets: [
-    presetWind3({
-      attributifyPseudo: true,
-    }),
-    presetAttributify(),
+    presetWind3(),
     presetIcons({
       scale: 1.2,
       extraProperties: {

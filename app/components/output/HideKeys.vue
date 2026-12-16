@@ -38,7 +38,7 @@ function onBackspace() {
 <template>
   <div class="hide-keys" @click="input?.focus()">
     <AppTooltip text="Hidden keys">
-      <div i-ri:eye-off-line shrink-0 text-mute />
+      <div class="i-ri:eye-off-line shrink-0 text-mute" />
     </AppTooltip>
     <span v-for="key of hideKeys" :key class="hide-keys-chip">
       {{ key }}
@@ -47,7 +47,7 @@ function onBackspace() {
         class="hide-keys-remove"
         @click.stop="removeKey(key)"
       >
-        <div i-ri:close-line />
+        <div class="i-ri:close-line" />
       </button>
     </span>
     <input

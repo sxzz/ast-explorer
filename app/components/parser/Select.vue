@@ -19,17 +19,16 @@ function changeParser(parser: string) {
   <DropdownMenu>
     <template #trigger="{ openFromPointer, schedulePointerClose }">
       <button
-        flex="~ center"
-        gap1
+        class="flex flex-center gap1"
         @mouseenter="openFromPointer"
         @mouseleave="schedulePointerClose"
       >
         <IconPreview :value="currentParser.icon" />
-        <span font-mono>{{ currentParser.label }}</span>
+        <span class="font-mono">{{ currentParser.label }}</span>
       </button>
     </template>
 
-    <div flex flex-col>
+    <div class="flex flex-col">
       <!-- `preventDefault` keeps the menu open after a selection. -->
       <DropdownMenuItem
         v-for="parser of currentLanguage.parsers"
@@ -41,7 +40,7 @@ function changeParser(parser: string) {
           :icon="parser.icon"
           :text="parser.label"
           :checked="currentParserId === parser.id"
-          font-mono
+          class="font-mono"
         />
       </DropdownMenuItem>
     </div>

@@ -14,10 +14,10 @@ const errorRecovery = useOption('errorRecovery', false)
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>lang</span>
-      <select v-model="lang" w-full>
+      <select v-model="lang" class="w-full">
         <option value="js">js</option>
         <option value="jsx">jsx</option>
         <option value="ts">ts</option>
@@ -28,7 +28,7 @@ const errorRecovery = useOption('errorRecovery', false)
 
     <label>
       <span>sourceType</span>
-      <select v-model="sourceType" w-full>
+      <select v-model="sourceType" class="w-full">
         <option value="module">module</option>
         <option value="script">script</option>
         <option value="commonjs">commonjs</option>
@@ -38,7 +38,7 @@ const errorRecovery = useOption('errorRecovery', false)
 
     <label>
       <span>comments</span>
-      <select v-model="comments" w-full>
+      <select v-model="comments" class="w-full">
         <option value="all">all</option>
         <option value="none">none</option>
       </select>

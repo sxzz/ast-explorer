@@ -21,14 +21,16 @@ onErrorCaptured((err) => {
 </script>
 
 <template>
-  <aside flex="~ col" gap3 px4 py3>
-    <div flex="~ y-center" gap2 border-b border-base pb3>
+  <aside class="flex flex-col gap3 px4 py3">
+    <div class="flex flex-y-center gap2 border-b border-base pb3">
       <IconPreview :value="currentParser.icon" />
-      <h2 min-w-0 flex-1 truncate font-mono>{{ currentParser.label }}</h2>
+      <h2 class="min-w-0 flex-1 truncate font-mono">
+        {{ currentParser.label }}
+      </h2>
       <ParserOptions
         v-if="currentParser.options.configurable"
         aria-label="Parser Options"
-        nav-button
+        class="nav-button"
         tooltip="Parser Options"
       />
     </div>
@@ -40,8 +42,7 @@ onErrorCaptured((err) => {
       <ParserGui
         v-if="ParserGui"
         :key="overrideVersion"
-        w-full
-        class="sidebar-gui"
+        class="sidebar-gui w-full"
       />
       <template #fallback><Loading /></template>
     </Suspense>

@@ -12,10 +12,10 @@ const allowTrailingCommas = useOption('allowTrailingCommas')
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>mode</span>
-      <select v-model="mode" w-full>
+      <select v-model="mode" class="w-full">
         <option value="json">json</option>
         <option value="jsonc">jsonc</option>
         <option value="json5">json5</option>

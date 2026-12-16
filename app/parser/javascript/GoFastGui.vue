@@ -9,7 +9,7 @@ const resolve = useOption('resolve', false, true)
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <AppSwitch v-model="resolve" />
       <span>Resolve scopes</span>

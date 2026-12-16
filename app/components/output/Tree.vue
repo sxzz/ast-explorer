@@ -14,15 +14,9 @@ function showDialog() {
 </script>
 
 <template>
-  <div relative w-full>
+  <div class="relative w-full">
     <div
-      h-full
-      w-full
-      overflow-auto
-      pl4
-      text-sm
-      leading-relaxed
-      font-mono
+      class="h-full w-full overflow-auto pl4 text-sm leading-relaxed font-mono"
       :style="[astTokenColors, astTreeStyles]"
     >
       <AstProperty :value="ast" open root />
@@ -30,14 +24,10 @@ function showDialog() {
     <AppTooltip text="AST Tree Styles">
       <button
         aria-label="AST Tree Styles"
-        absolute
-        right-2
-        top-2
-        p="0.8"
-        nav-button
+        class="absolute right-2 top-2 nav-button p-0.8"
         @click="showDialog"
       >
-        <div i-ri:magic-line />
+        <div class="i-ri:magic-line" />
       </button>
     </AppTooltip>
     <OutputTreeStyles />

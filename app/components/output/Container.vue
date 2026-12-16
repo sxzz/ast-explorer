@@ -76,9 +76,9 @@ watch(outputView, (view) => {
 </script>
 
 <template>
-  <div flex="~ col" gap2>
-    <div flex="~ wrap y-center" class="output-form" gap3 px2 text-sm>
-      <div flex gap0.5 border border-base rounded-lg bg-sunk p0.5>
+  <div class="flex flex-col gap2">
+    <div class="output-form flex flex-wrap flex-y-center gap3 px2 text-sm">
+      <div class="flex gap0.5 border border-base rounded-lg bg-sunk p0.5">
         <AppTooltip text="Tree view">
           <button
             aria-label="Tree view"
@@ -86,7 +86,7 @@ watch(outputView, (view) => {
             :class="[tabClass, outputView === 'tree' && tabSelectedClass]"
             @click="toggleView('tree')"
           >
-            <div i-ri:node-tree />
+            <div class="i-ri:node-tree" />
           </button>
         </AppTooltip>
         <AppTooltip text="JSON view">
@@ -96,7 +96,7 @@ watch(outputView, (view) => {
             :class="[tabClass, outputView === 'json' && tabSelectedClass]"
             @click="toggleView('json')"
           >
-            <div i-ri:braces-line />
+            <div class="i-ri:braces-line" />
           </button>
         </AppTooltip>
       </div>
@@ -117,39 +117,33 @@ watch(outputView, (view) => {
         <span>Hide location data</span>
       </label>
     </div>
-    <div data-testid="output" :aria-busy="!!loading" flex="~ 1" min-h-0 min-w-0>
+    <div
+      data-testid="output"
+      :aria-busy="!!loading"
+      class="min-h-0 min-w-0 flex flex-1"
+    >
       <Loading v-if="loading">
         {{ loading === 'module' ? 'Loading parser' : 'Parsing' }}
       </Loading>
       <div
         v-else-if="error"
-        flex
-        flex-col
-        gap2
-        overflow-scroll
-        p3
-        text-sm
-        text-red-600
-        dark:text-red-400
+        class="flex flex-col gap2 overflow-scroll p3 text-sm text-red-600 dark:text-red-400"
       >
-        <span font-semibold>Parser error</span>
+        <span class="font-semibold">Parser error</span>
         <pre class="font-mono" v-text="errorString" />
       </div>
-      <div v-show="!loading && !error" h-full min-w-0 w-full flex>
+      <div v-show="!loading && !error" class="h-full min-w-0 w-full flex">
         <OutputJson
           v-if="outputView === 'json'"
-          h-full
-          min-w-0
-          w-full
-          max-sm:min-h-50vh
+          class="h-full min-w-0 w-full max-sm:min-h-50vh"
         />
         <OutputTree v-else />
       </div>
     </div>
-    <div flex="~ y-center" gap3 px2 pb1>
-      <OutputHideKeys min-w-0 flex-1 />
-      <button pill-button shrink-0 @click="print">
-        <div i-ri:printer-line />
+    <div class="flex flex-y-center gap3 px2 pb1">
+      <OutputHideKeys class="min-w-0 flex-1" />
+      <button class="pill-button shrink-0" @click="print">
+        <div class="i-ri:printer-line" />
         Print in console
       </button>
     </div>

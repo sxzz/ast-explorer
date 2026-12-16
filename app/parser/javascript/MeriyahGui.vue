@@ -21,10 +21,10 @@ const validateRegex = useOption('validateRegex', true)
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <span>sourceType</span>
-      <select v-model="sourceType" w-full>
+      <select v-model="sourceType" class="w-full">
         <option value="module">module</option>
         <option value="commonjs">commonjs</option>
         <option value="script">script</option>

@@ -17,8 +17,8 @@ const scriptKinds = Object.entries(ast.ScriptKind).filter(
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
-    <label flex="~ col" gap1>
+  <div class="flex flex-col gap2 text-sm font-mono">
+    <label class="flex flex-col gap1">
       <span>scriptKind</span>
       <select v-model="scriptKind">
         <option v-for="kind of scriptKinds" :key="kind[0]" :value="kind[1]">

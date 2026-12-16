@@ -20,23 +20,17 @@ function showSettings() {
 </script>
 
 <template>
-  <div relative>
+  <div class="relative">
     <AppTooltip text="Editor Settings">
       <button
         aria-label="Editor Settings"
-        p="0.8"
-        absolute
-        right-5
-        top-2
-        z-100
-        nav-button
-        text-sm
+        class="absolute right-5 top-2 z-100 nav-button p-0.8 text-sm"
         @click="showSettings"
       >
-        <div i-ri:settings-line />
+        <div class="i-ri:settings-line" />
       </button>
     </AppTooltip>
-    <CodeEditor v-model="code" :language input h-full w-full />
+    <CodeEditor v-model="code" :language input class="h-full w-full" />
     <EditorSettings />
   </div>
 </template>

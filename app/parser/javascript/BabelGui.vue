@@ -85,13 +85,13 @@ const discardBinding = usePlugin('discardBinding', {
 </script>
 
 <template>
-  <div flex="~ col" gap2 text-sm font-mono>
+  <div class="flex flex-col gap2 text-sm font-mono">
     <label>
       <AppSwitch v-model="estree" />
       <span>ESTree</span>
     </label>
 
-    <h3 border-t pt1 text-center font-bold>Options</h3>
+    <h3 class="border-t pt1 text-center font-bold">Options</h3>
 
     <label>
       <span>sourceType</span>
@@ -104,8 +104,8 @@ const discardBinding = usePlugin('discardBinding', {
     </label>
 
     <details>
-      <summary cursor-pointer>allow syntaxes...</summary>
-      <div flex="~ col wrap gap2" ml3 mt1 text-xs>
+      <summary class="cursor-pointer">allow syntaxes...</summary>
+      <div class="ml3 mt1 flex flex-col flex-wrap gap2 text-xs">
         <label>
           <AppCheckbox v-model="allowImportExportEverywhere" />
           <span>allowImportExportEverywhere</span>
@@ -121,7 +121,7 @@ const discardBinding = usePlugin('discardBinding', {
           <span>allowYieldOutsideFunction</span>
         </label>
 
-        <label text-xs>
+        <label class="text-xs">
           <AppCheckbox v-model="allowNewTargetOutsideFunction" />
           <span>allowNewTargetOutsideFunction</span>
         </label>
@@ -144,14 +144,14 @@ const discardBinding = usePlugin('discardBinding', {
     </details>
 
     <details>
-      <summary cursor-pointer>create expressions...</summary>
-      <div flex="~ col wrap gap2" ml3 mt1 text-xs>
+      <summary class="cursor-pointer">create expressions...</summary>
+      <div class="ml3 mt1 flex flex-col flex-wrap gap2 text-xs">
         <label>
           <AppCheckbox v-model="createImportExpressions" />
           <span>createImportExpressions</span>
         </label>
 
-        <label text-xs>
+        <label class="text-xs">
           <AppCheckbox v-model="createParenthesizedExpressions" />
           <span>createParenthesizedExpressions</span>
         </label>
@@ -183,14 +183,14 @@ const discardBinding = usePlugin('discardBinding', {
       <span>attachComment</span>
     </label>
 
-    <h3 border-t pt1 text-center font-bold>Languages</h3>
+    <h3 class="border-t pt1 text-center font-bold">Languages</h3>
 
     <label>
       <AppSwitch v-model="typescript.enabled" />
       <span>TypeScript</span>
     </label>
 
-    <label v-if="typescript.enabled" ml6>
+    <label v-if="typescript.enabled" class="ml6">
       <AppSwitch v-model="typescript.options.dts" />
       <span>dts</span>
     </label>
@@ -210,7 +210,7 @@ const discardBinding = usePlugin('discardBinding', {
       <span>V8 Intrinsic</span>
     </label>
 
-    <h3 border-t pt1 text-center font-bold>ES Modules</h3>
+    <h3 class="border-t pt1 text-center font-bold">ES Modules</h3>
 
     <label>
       <!-- Stage 3 -->
@@ -230,7 +230,7 @@ const discardBinding = usePlugin('discardBinding', {
       <span>deferredImportEvaluation</span>
     </label>
 
-    <label ml6>
+    <label class="ml6">
       <AppSwitch v-model="deferredReexports" />
       <span>deferredReexports</span>
     </label>
@@ -251,7 +251,7 @@ const discardBinding = usePlugin('discardBinding', {
       <span>exportDefaultFrom</span>
     </label>
 
-    <h3 border-t pt1 text-center font-bold>Functions</h3>
+    <h3 class="border-t pt1 text-center font-bold">Functions</h3>
 
     <label>
       <!-- Stage 2 -->
@@ -259,7 +259,7 @@ const discardBinding = usePlugin('discardBinding', {
       <span>pipelineOperator</span>
     </label>
 
-    <label v-if="pipelineOperator.enabled" ml6>
+    <label v-if="pipelineOperator.enabled" class="ml6">
       <span>proposal</span>
       <select v-model="pipelineOperator.options.proposal">
         <option value="hack">hack</option>
@@ -271,7 +271,7 @@ const discardBinding = usePlugin('discardBinding', {
       v-if="
         pipelineOperator.enabled && pipelineOperator.options.proposal === 'hack'
       "
-      ml6
+      class="ml6"
     >
       <span>topicToken</span>
       <select v-model="pipelineOperator.options.topicToken">
@@ -301,7 +301,7 @@ const discardBinding = usePlugin('discardBinding', {
       <span>partialApplication</span>
     </label>
 
-    <h3 border-t pt1 text-center font-bold>Syntaxes</h3>
+    <h3 class="border-t pt1 text-center font-bold">Syntaxes</h3>
 
     <!-- Stage 2 -->
     <label>
@@ -315,12 +315,12 @@ const discardBinding = usePlugin('discardBinding', {
       <span>decorators</span>
     </label>
 
-    <label ml6>
+    <label class="ml6">
       <AppSwitch v-model="decoratorsLegacy" />
       <span>legacy</span>
     </label>
 
-    <label ml6>
+    <label class="ml6">
       <AppSwitch v-model="decoratorAutoAccessors" />
       <span>autoAccessors</span>
     </label>
@@ -331,7 +331,7 @@ const discardBinding = usePlugin('discardBinding', {
       <span>doExpressions</span>
     </label>
 
-    <label ml6>
+    <label class="ml6">
       <!-- Stage 1 -->
       <AppSwitch v-model="asyncDoExpressions" />
       <span>async</span>
