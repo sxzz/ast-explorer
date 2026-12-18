@@ -15,6 +15,7 @@ const graphqlParser: Parser<typeof GraphQL, GraphQL.ParseOptions> = {
     configurable: true,
     defaultValue: {
       noLocation: false,
+      experimentalFragmentArguments: true,
     },
     editorLanguage: 'json',
   },
