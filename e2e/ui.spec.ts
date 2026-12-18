@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { utoa } from '../app/utils/url'
+import { expect, test, type Page } from '@playwright/test'
+import { atou, utoa } from '../app/utils/url'
 
 test.describe('navbar dropdowns', () => {
   test('stay open after a selection', async ({ page }) => {
@@ -49,4 +49,46 @@ test.describe('sandbox', () => {
       expect(leaked).toEqual([])
     })
   }
+})
+
+test.describe('language switch', () => {
+  const state = async (page: Page) =>
+    JSON.parse(atou((await page.evaluate(() => location.hash)).slice(1)))
+
+  test('keeps the code the user typed', async ({ page }) => {
+    const userCode = 'const answer = 42'
+    await page.goto(
+      `/#${utoa(JSON.stringify({ l: 'javascript', c: userCode }))}`,
+    )
+
+    await page.getByRole('button', { name: 'JavaScript', exact: true }).hover()
+    await page
+      .getByRole('menu')
+      .getByRole('menuitem', { name: 'Rust', exact: true })
+      .click()
+
+    await expect(
+      page.getByRole('button', { name: 'Rust', exact: true }),
+    ).toBeVisible()
+    await expect.poll(async () => (await state(page)).l).toBe('rust')
+    await expect.poll(async () => (await state(page)).c).toBe(userCode)
+  })
+
+  test('replaces an untouched example with the new language one', async ({
+    page,
+  }) => {
+    await page.goto('/')
+
+    await page.getByRole('button', { name: 'JavaScript', exact: true }).hover()
+    await page
+      .getByRole('menu')
+      .getByRole('menuitem', { name: 'Rust', exact: true })
+      .click()
+
+    await expect(
+      page.getByRole('button', { name: 'Rust', exact: true }),
+    ).toBeVisible()
+    // The example equals the new template, so the hash drops the code.
+    await expect.poll(async () => (await state(page)).c).toBe('')
+  })
 })
