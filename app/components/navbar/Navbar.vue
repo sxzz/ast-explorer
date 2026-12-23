@@ -4,8 +4,14 @@ import AppTooltip from '~/components/AppTooltip.vue'
 import NavbarLanguageSelect from '~/components/navbar/LanguageSelect.vue'
 import ParserOptions from '~/components/parser/Options.vue'
 import ParserSelect from '~/components/parser/Select.vue'
+import { code } from '~/state/editor'
 import { parseCost } from '~/state/parser/module'
-import { currentParser, overrideVersion } from '~/state/parser/parser'
+import { resetParserOptions } from '~/state/parser/options'
+import {
+  currentCodeTemplate,
+  currentParser,
+  overrideVersion,
+} from '~/state/parser/parser'
 import {
   displayVersion,
   isUrlVersion,
@@ -34,6 +40,21 @@ function editVersion() {
     displayVersion.value,
   )
   overrideVersion.value = newVersion || undefined
+}
+
+function reset() {
+  // Replacing the code clears the editor's undo history.
+  const hasUserCode =
+    code.value.trim() !== '' && code.value !== currentCodeTemplate.value
+  if (
+    hasUserCode &&
+    // eslint-disable-next-line no-alert
+    !confirm('Reset the code and parser options? Your code will be lost.')
+  ) {
+    return
+  }
+  code.value = currentCodeTemplate.value
+  resetParserOptions()
 }
 </script>
 
@@ -68,6 +89,15 @@ function editVersion() {
           class="nav-button"
           tooltip="Parser Options"
         />
+        <AppTooltip text="Reset Code and Parser Options">
+          <button
+            aria-label="Reset Code and Parser Options"
+            class="nav-button"
+            @click="reset"
+          >
+            <div class="i-ri:reset-left-line" />
+          </button>
+        </AppTooltip>
       </div>
     </div>
 
