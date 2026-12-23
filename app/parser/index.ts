@@ -1,5 +1,6 @@
 import { python } from '~/parser/python'
 import { yaml } from '~/parser/yaml'
+import { adblock } from './adblock'
 import { angular } from './angular'
 import { astro } from './astro'
 import { csharp } from './csharp'
@@ -141,6 +142,7 @@ export const LANGUAGES = {
   wxml,
   graphql,
   protobuf,
+  adblock,
   general,
 }
 export type Language = keyof typeof LANGUAGES

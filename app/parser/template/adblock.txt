@@ -1,0 +1,123 @@
+[Adblock Plus 3.1; uBlock Origin 1.40.0; AdGuard]
+! Title: Test Filter List
+! Description: This is a test filter list for the AGTree parser
+! Version: 1.0
+! License: MIT
+
+! This is a comment
+# This is also a comment, just like in hosts files
+
+! Pre-processor directives
+!#if (adguard && !ext_abp)
+!#include https://example.com/ads.js
+!#endif
+
+! AdGuard hints
+!+ NOT_OPTIMIZED
+/hint-not-optimized
+!+ NOT_OPTIMIZED PLATFORM(windows, mac, android)
+/hint-not-optimized-windows-mac-android
+
+! Network rules
+-ad-350px-
+@@-ad-350px-
+/example/
+@@/example/
+/ads.js^$third-party,script,domain=example.com
+@@/ads.js^$third-party,script,domain=example.com
+||example.com
+@@||example.com
+||example.net^$third-party
+@@||example.net^$third-party
+||example.org^$removeheader=header-name
+@@||example.org^$removeheader=header-name
+
+! Element hiding rules
+##.banner
+example.com##.banner
+~example.net##.banner
+example.com#@#.banner
+~example.net#@#.banner
+
+! CSS injections (AdGuard)
+#$#body { padding: 0; }
+example.com,~example.net#$#body { padding: 0; }
+#@$#body { padding: 0; }
+example.com,~example.net#@$#body { padding: 0; }
+
+! CSS injections with media queries (AdGuard)
+#$#@media (min-height: 1024px) and (max-height: 1920px) { body { padding: 0; } }
+example.com,~example.net#$#@media (min-height: 1024px) and (max-height: 1920px) { body { padding: 0; } }
+#@$#@media (min-height: 1024px) and (max-height: 1920px) { body { padding: 0; } }
+example.com,~example.net#@$#@media (min-height: 1024px) and (max-height: 1920px) { body { padding: 0; } }
+
+! CSS injections with Extended CSS (AdGuard)
+#$?#body:-abp-has(.ad) { padding: 0 !important; }
+example.com,~example.net#$?#body:-abp-has(.ad) { padding: 0 !important; }
+#@$?#body:-abp-has(.ad) { padding: 0 !important; }
+example.com,~example.net#@$?#body:-abp-has(.ad) { padding: 0 !important; }
+
+! CSS injection (uBlock Origin)
+##body:style(padding: 0;)
+example.com,~example.net##body:style(padding: 0;)
+#@#body:style(padding: 0;)
+example.com,~example.net#@#body:style(padding: 0;)
+
+! Scriptlet injections (AdGuard)
+#%#//scriptlet('scriptlet0', 'arg0', 'arg1')
+example.com,~example.net#%#//scriptlet('scriptlet0', 'arg0', 'arg1')
+#@%#//scriptlet('scriptlet0', 'arg0', 'arg1')
+example.com,~example.net#@%#//scriptlet('scriptlet0', 'arg0', 'arg1')
+
+! Scriptlet injections (uBlock Origin)
+##+js(scriptlet0, arg0, arg1)
+example.com,~example.net##+js(scriptlet0, arg0, arg1)
+#@#+js(scriptlet0, arg0, arg1)
+example.com,~example.net#@#+js(scriptlet0, arg0, arg1)
+
+! HTML filtering rules (AdGuard)
+$$script[tag-content="adblock"]
+example.com,~example.net$$script[tag-content="adblock"]
+$@$script[tag-content="adblock"]
+example.com,~example.net$@$script[tag-content="adblock"]
+
+! HTML filtering rules (uBlock Origin)
+##^script:has-text(adblock)
+example.com,~example.net##^script:has-text(adblock)
+#@#^script:has-text(adblock)
+example.com,~example.net#@#^script:has-text(adblock)
+
+! JS injections (AdGuard)
+#%#const a = 2;
+example.com,~example.net#%#const a = 2;
+#@%#const a = 2;
+example.com,~example.net#@%#const a = 2;
+
+! AdGuard modifiers/options
+[$app=com.something]##.ad
+[$app=com.something,b=c]example.com,~example.net##.ad
+[$app=com.something]#@#.ad
+[$app=com.something,b=c]example.com,~example.net#@#.ad
+
+! Complicated element hiding rule (created by Dandelion Sprout)
+example.*#?#canvas#petrolStation[title|=CSStest i]:nth-of-type(1n+3):empty:before ~ * > cow.M00\[JohnFreeman\]:has(td[href~="/Aaaaa\"aaaaaaa'?" i], [data-inbound=highway01]:has-text(/Хамбургер|Hamburg[ëe]r.*⌘/i)) div.Success
+
+! Complicated Extended CSS selectors
+#?#:xpath(//*[contains(text(),"()(cc")])
+#?#.ads:contains(aa'bb"cc)
+
+! ABP json-prune
+example.com#$#json-prune 'something'
+
+! Invalid rules
+example.com###.ad
+#$?#scriptlet
+[a=b]#%#const a = 2;
+[$a=b]#$#abp-snippet
+[$a=b]##+js(scriptlet)
+[$a=b]##body:style(padding:0)
+[$a=b]##^script:has-text(ads)
+$$responseheader(header-name)
+#%#
+##
+example.com#%#

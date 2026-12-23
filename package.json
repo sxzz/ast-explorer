@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@actions/workflow-parser": "catalog:parser",
+    "@adguard/agtree": "catalog:parser",
     "@angular/compiler": "catalog:parser",
     "@astral-sh/ruff-wasm-web": "catalog:",
     "@astrojs/compiler": "catalog:parser",

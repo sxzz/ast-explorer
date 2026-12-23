@@ -236,6 +236,13 @@ Feel free to add more languages and parsers via PR!
 </details>
 
 <details>
+<summary><b>Adblock Filter List</b> (1)</summary>
+
+- [@adguard/agtree](https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/agtree)
+
+</details>
+
+<details>
 <summary><b>General</b> (3)</summary>
 
 - JSON AST: paste any AST as JSON to browse it
