@@ -62,12 +62,12 @@ export function initParserState() {
   watch(
     [currentLanguage, currentCodeTemplate],
     ([language, template], [oldLanguage, oldTemplate]) => {
-      // Switching parsers within a language only replaces code that is still
-      // an untouched template, so user edits survive.
       if (
-        language !== oldLanguage ||
-        code.value === oldTemplate ||
-        isLanguageTemplate(language, code.value)
+        language === oldLanguage
+          ? code.value === oldTemplate ||
+            isLanguageTemplate(language, code.value)
+          : code.value.trim() === '' ||
+            isLanguageTemplate(oldLanguage, code.value)
       ) {
         code.value = template
       }
