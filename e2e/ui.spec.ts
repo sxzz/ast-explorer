@@ -51,10 +51,10 @@ test.describe('sandbox', () => {
   }
 })
 
-test.describe('language switch', () => {
-  const state = async (page: Page) =>
-    JSON.parse(atou((await page.evaluate(() => location.hash)).slice(1)))
+const state = async (page: Page) =>
+  JSON.parse(atou((await page.evaluate(() => location.hash)).slice(1)))
 
+test.describe('language switch', () => {
   test('keeps the code the user typed', async ({ page }) => {
     const userCode = 'const answer = 42'
     await page.goto(
@@ -90,5 +90,34 @@ test.describe('language switch', () => {
     ).toBeVisible()
     // The example equals the new template, so the hash drops the code.
     await expect.poll(async () => (await state(page)).c).toBe('')
+  })
+})
+
+test.describe('reset', () => {
+  const userState = { l: 'javascript', p: 'acorn', c: 'let a', o: '{"a":1}' }
+
+  test('restores the example code and default options', async ({ page }) => {
+    await page.goto(`/#${utoa(JSON.stringify(userState))}`)
+    page.once('dialog', (dialog) => dialog.accept())
+    await page
+      .getByRole('button', { name: 'Reset Code and Parser Options' })
+      .click()
+
+    // The example equals the template, so the hash drops the code.
+    await expect.poll(async () => (await state(page)).c).toBe('')
+    const { p, o } = await state(page)
+    expect(p).toBe('acorn')
+    expect(JSON.parse(o)).toHaveProperty('ecmaVersion')
+    expect(JSON.parse(o)).not.toHaveProperty('a')
+  })
+
+  test('keeps everything when canceled', async ({ page }) => {
+    await page.goto(`/#${utoa(JSON.stringify(userState))}`)
+    page.once('dialog', (dialog) => dialog.dismiss())
+    await page
+      .getByRole('button', { name: 'Reset Code and Parser Options' })
+      .click()
+
+    expect(await state(page)).toMatchObject(userState)
   })
 })
