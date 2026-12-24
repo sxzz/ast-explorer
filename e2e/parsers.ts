@@ -71,6 +71,7 @@ export const PARSERS: [language: string, parser: string][] = [
   ['wxml', 'wxml-parser'],
   ['graphql', 'graphql'],
   ['protobuf', 'protobufjs'],
+  ['adblock', 'agtree'],
   ['general', 'json-ast'],
   ['general', 'js-code'],
   ['general', 'tree-sitter'],
