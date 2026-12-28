@@ -40,7 +40,7 @@ catalog:
   nuxt: ^4.7.1
   nuxt-explicit-imports: ^0.1.0
   nuxt-monaco-editor: ^1.5.0
-  oxfmt: ^0.83.0
+  oxfmt: ^0.84.0
   prettier: ^3.10.3
   puppeteer-core: ^26.2.0
   reka-ui: ^2.12.0
@@ -81,10 +81,10 @@ catalogs:
     acorn: ^8.19.2
     acorn-loose: ^8.5.2
     angular-html-parser: ^10.13.0
-    comark: ^0.10.1
+    comark: ^0.11.0
     espree: ^11.2.0
     esprima-next: ^6.0.3
-    flow-parser: ^0.349.0
+    flow-parser: ^0.353.0
     graphql: ^17.1.0
     htmlparser2: ^12.0.0
     java-parser: ^3.0.1
@@ -95,7 +95,7 @@ catalogs:
     marked: ^18.4.2
     meriyah: ^7.4.6
     ohos-typescript: 4.9.5-r11
-    oxc-parser: ^0.163.0
+    oxc-parser: ^0.164.0
     parse5: ^8.1.1
     php-parser: ^3.7.0
     postcss: ^8.5.35
@@ -115,4 +115,4 @@ catalogs:
     yaml: ^2.9.1
     yaml-eslint-parser: ^2.1.0
     yaml-unist-parser: ^3.2.1
-    yuku: ^0.30.2
+    yuku: ^0.31.0
